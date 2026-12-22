@@ -1,6 +1,7 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import { Home } from '@/components/home';
+import { SocialLinks } from '@/components/social-links';
 import { BIDANG } from '@/lib/bidang';
 import { SKD_KOMPONEN } from '@/lib/skd';
 import { skbPrakomRoute, skdRoute } from '@/lib/shared';
@@ -113,6 +114,10 @@ const terampilBidang = BIDANG.filter((bidang) => bidang.jabatan.includes('teramp
           Disclaimer: materi di situs ini adalah ringkasan belajar mandiri, bukan bocoran atau soal
           resmi SKD maupun SKB. Selalu cocokkan dengan sumber resmi dari instansi terkait.
         </p>
+
+        <footer class="mt-8 flex justify-end border-t border-fd-border pt-4">
+          <SocialLinks />
+        </footer>
       </div>
     </main>
   </Home>

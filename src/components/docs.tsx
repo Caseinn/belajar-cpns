@@ -9,6 +9,7 @@ import {
   ViewOptionsPopover,
 } from 'fumadocs-ui/layouts/docs/page';
 import { Provider, type ProviderProps } from '@/components/provider';
+import { SOCIAL_LINK_ITEMS } from '@/components/social-links';
 import { baseOptions } from '@/lib/layout.shared';
 
 /** Props for the React island that renders a docs page. */
@@ -39,7 +40,7 @@ export function Docs({
 
   return (
     <Provider {...props}>
-      <DocsLayout {...baseOptions()} tree={data.tree}>
+      <DocsLayout {...baseOptions()} tree={data.tree} links={SOCIAL_LINK_ITEMS}>
         <DocsPage toc={toc}>
           <DocsTitle>{title}</DocsTitle>
           <DocsDescription>{description}</DocsDescription>

@@ -23,6 +23,7 @@
   "dependencies": {
     "@astrojs/react": "^7.1.9",
     "@fumadocs/astro": "0.5.0",
+    "@phosphor-icons/react": "^2.1.10",
     "astro": "^7.4.14",
     "fumadocs-core": "17.0.4",
     "fumadocs-ui": "17.0.4",
