@@ -2,6 +2,8 @@
   "name": "belajar-skb",
   "version": "0.0.77",
   "private": true,
+  "description": "Situs bacaan materi SKD dan SKB Prakom CPNS.",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "build": "astro build",
