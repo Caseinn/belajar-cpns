@@ -1,0 +1,128 @@
+---
+title: Numerik Hitung Kilat
+description: Persen, perkalian dan kuadrat cepat, pecahan, serta strategi menaksir opsi.
+---
+
+## Ringkasan
+
+Numerik hitung kilat adalah kumpulan teknik berhitung cepat untuk menghemat waktu pada soal TIU. Teknik ini bukan pengganti pemahaman konsep, melainkan alat agar Anda bisa memilih opsi dengan cepat tanpa menghitung semuanya secara panjang.
+
+Kuncinya adalah mengubah angka menjadi bentuk yang mudah, memeriksa angka satuan atau taksiran, dan berhenti menghitung penuh ketika opsi sudah jelas berjauhan.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan menghitung persen seperti memotong kue. Jika kue itu 100 bagian, 10 persen adalah
+  memindahkan koma satu tempat; 5 persen adalah setengah dari 10 persen. Potongan kecil itu bisa
+  disusun untuk mendapat 15 persen, 25 persen, atau 35 persen tanpa menghitung dari nol.
+</Callout>
+
+## Pembahasan
+
+### Persen Kilat
+
+- **10%**: geser koma satu tempat ke kiri.
+- **5%**: setengah dari 10%.
+- **1%**: geser koma dua tempat.
+- Persen lain disusun dari potongan tersebut.
+
+| Persen | Pecahan | Susunan    |
+| ------ | ------- | ---------- |
+| 50%    | 1/2     | —          |
+| 25%    | 1/4     | —          |
+| 20%    | 1/5     | —          |
+| 12,5%  | 1/8     | —          |
+| 33,3%  | 1/3     | —          |
+| 75%    | 3/4     | —          |
+| 15%    | —       | 10% + 5%   |
+| 35%    | —       | 25% + 10%  |
+| 45%    | —       | 50% − 5%   |
+| 60%    | —       | 50% + 10%  |
+| 90%    | —       | 100% − 10% |
+| 110%   | —       | 100% + 10% |
+
+<Callout type="warn" title="Sering Tertukar">
+  Persen berturut-turut tidak dijumlahkan. Turun 25% lalu turun 10% berarti dikali 0,75 lalu 0,9
+  sehingga menjadi 0,675 alias turun 32,5%, bukan 35%. Naik 20% lalu turun 20% menghasilkan 100
+  menjadi 120 lalu 96, yaitu turun 4%.
+</Callout>
+
+### Perkalian dan Kuadrat Kilat
+
+| Teknik               | Aturan                         | Contoh                     |
+| -------------------- | ------------------------------ | -------------------------- |
+| × 5                  | Bagi 2, kali 10                | 46 × 5 = 23 × 10 = 230     |
+| × 25                 | Bagi 4, kali 100               | 48 × 25 = 12 × 100 = 1.200 |
+| × 9                  | Kali 10, kurangi sekali        | 47 × 9 = 470 − 47 = 423    |
+| × 11 (dua angka)     | Jumlahkan dua angka di tengah  | 23 × 11 = 253              |
+| Kuadrat berakhiran 5 | Depan × (depan + 1), tempel 25 | 35² = 3 × 4 → 1225         |
+| Selisih kuadrat      | a² − b² = (a − b)(a + b)       | 52² − 48² = 4 × 100 = 400  |
+
+Hafalkan kuadrat 1 sampai 25 dan pangkat tiga 1 sampai 10. Untuk akar, cari faktor kuadrat sempurna seperti 4, 9, 16, 25, 36, 49. Contoh: √72 = √(36 × 2) = 6√2.
+
+### Strategi Menebak Opsi
+
+<Steps>
+<Step>
+
+**Periksa Angka Satuan**
+
+Sering hanya satu opsi yang memiliki satuan benar. Contoh: 39 × 41 berakhiran 9 karena 9 × 1 = 9, atau hitung (40 − 1)(40 + 1) = 1600 − 1 = 1.599.
+
+</Step>
+<Step>
+
+**Taksir dengan Pembulatan**
+
+Jika opsi berjauhan, bulatkan angka lalu pilih yang terdekat. Contoh: 498 × 21 ≈ 500 × 20 = 10.000.
+
+</Step>
+<Step>
+
+**Cek Paritas**
+
+Genap dikali ganjil menghasilkan genap; ganjil dikali ganjil menghasilkan ganjil. Ini cepat menyingkirkan opsi.
+
+</Step>
+<Step>
+
+**Hitung Teliti Hanya Jika Opsi Berdekatan**
+
+Jika opsi berjarak rapat, taksiran tidak cukup; barulah hitung penuh atau pakai teknik perkalian cepat.
+
+</Step>
+</Steps>
+
+## Poin Kunci
+
+- 10% geser koma satu tempat, 5% setengah dari 10%, 1% geser dua tempat.
+- Persen berturut-turut dikalikan, bukan dijumlahkan.
+- Perkalian 5, 25, 9, dan 11 punya pola cepat.
+- Kuadrat berakhiran 5 memakai pola depan × (depan + 1) lalu tempel 25.
+- Periksa angka satuan dan taksiran sebelum menghitung penuh.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  Mengira "naik 20% lalu turun 20%" kembali ke harga awal. Perubahan persen dihitung dari nilai
+  terbaru, sehingga hasil akhirnya turun 4%, bukan kembali ke 100%.
+</Callout>
+
+## Contoh Nyata
+
+Harga sepatu turun 20%, kemudian naik 25%. Mulai dari 100, turun 20% menjadi 80, lalu naik 25% menjadi 100. Harga kembali ke nilai awal. Opsi yang menjumlahkan −20% + 25% = +5% adalah jebakan.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu Persen Berturut-Turut?">
+    **Persen berturut-turut** adalah perubahan persentase yang terjadi beberapa kali terhadap nilai
+    sebelumnya. Setiap perubahan dikalikan, bukan dijumlahkan.
+  </Accordion>
+  <Accordion title="Apa Itu Selisih Kuadrat?">
+    **Selisih kuadrat** adalah bentuk a² − b² yang dapat difaktorkan menjadi (a − b)(a + b) untuk
+    mempercepat perhitungan.
+  </Accordion>
+  <Accordion title="Apa Itu Menaksir?">
+    **Menaksir** adalah menghitung dengan pembulatan untuk memilih opsi terdekat ketika pilihan
+    jawaban berjarak cukup jauh.
+  </Accordion>
+</Accordions>
