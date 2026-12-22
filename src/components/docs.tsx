@@ -11,17 +11,20 @@ import {
 import { Provider, type ProviderProps } from '@/components/provider';
 import { baseOptions } from '@/lib/layout.shared';
 
+/** Props for the React island that renders a docs page. */
 export interface DocsProps extends ProviderProps {
   tree: SerializedPageTree;
   title: string;
   description?: string;
   toc: TOCItemType[];
   markdownUrl: string;
-  githubUrl: string;
 }
 
 /**
- * The React island of docs pages, the content is passed as children.
+ * Renders a documentation page inside the Fumadocs docs layout.
+ *
+ * @param props - Page tree, metadata, table of contents, and MDX children.
+ * @returns The docs layout containing the page content.
  */
 export function Docs({
   tree,
@@ -29,7 +32,6 @@ export function Docs({
   description,
   toc,
   markdownUrl,
-  githubUrl,
   children,
   ...props
 }: DocsProps) {
@@ -43,7 +45,7 @@ export function Docs({
           <DocsDescription>{description}</DocsDescription>
           <div className="flex flex-row gap-2 items-center border-b -mt-4 pb-6">
             <MarkdownCopyButton markdownUrl={markdownUrl} />
-            <ViewOptionsPopover markdownUrl={markdownUrl} githubUrl={githubUrl} />
+            <ViewOptionsPopover markdownUrl={markdownUrl} />
           </div>
           {children}
         </DocsPage>

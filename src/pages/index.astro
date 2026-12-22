@@ -1,20 +1,119 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import { Home } from '@/components/home';
-import { docsRoute } from '@/lib/shared';
+import { BIDANG } from '@/lib/bidang';
+import { SKD_KOMPONEN } from '@/lib/skd';
+import { skbPrakomRoute, skdRoute } from '@/lib/shared';
+
+const terampilBidang = BIDANG.filter((bidang) => bidang.jabatan.includes('terampil'));
 ---
 
-<Layout title="Fumadocs on Astro" description="The truly flexible docs framework on React.js.">
+<Layout
+  title="Belajar CPNS — Materi SKD & SKB Prakom"
+  description="Materi bacaan SKD dan SKB Prakom untuk persiapan seleksi CPNS."
+>
   <Home client:load pathname={Astro.url.pathname} params={Astro.params}>
-    <div class="p-4 flex flex-col items-center justify-center text-center flex-1">
-      <h1 class="text-xl font-bold mb-2">Fumadocs on Astro.</h1>
-      <p class="text-fd-muted-foreground mb-4">The truly flexible docs framework on React.js.</p>
-      <a
-        class="text-sm bg-fd-primary text-fd-primary-foreground rounded-full font-medium px-4 py-2.5"
-        href={docsRoute}
-      >
-        Open Docs
-      </a>
-    </div>
+    <main class="flex-1 px-4 py-12 md:py-20">
+      <div class="mx-auto w-full max-w-5xl">
+        <section class="flex flex-col items-start gap-4">
+          <span class="rounded-full border border-fd-border bg-fd-secondary px-3 py-1 text-xs font-medium text-fd-secondary-foreground">
+            SKD & SKB Prakom · CPNS
+          </span>
+          <h1 class="text-3xl font-bold tracking-tight md:text-5xl">Belajar CPNS</h1>
+          <p class="max-w-2xl text-fd-muted-foreground md:text-lg">
+            Bacaan terstruktur untuk mempersiapkan Seleksi Kompetensi Dasar dan Seleksi Kompetensi
+            Bidang jabatan fungsional Pranata Komputer. Pilih materi lalu pelajari Topiknya satu per
+            satu.
+          </p>
+          <div class="mt-2 flex flex-wrap gap-3">
+            <a
+              class="inline-flex items-center rounded-full bg-fd-primary px-5 py-2.5 text-sm font-medium text-fd-primary-foreground transition-opacity hover:opacity-90"
+              href={skdRoute}
+            >
+              Mulai SKD
+            </a>
+            <a
+              class="inline-flex items-center rounded-full border border-fd-border bg-fd-card px-5 py-2.5 text-sm font-medium text-fd-card-foreground transition-colors hover:bg-fd-accent"
+              href={skbPrakomRoute}
+            >
+              Mulai SKB Prakom
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-14">
+          <div class="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <h2 class="text-xl font-semibold md:text-2xl">3 Komponen SKD</h2>
+              <p class="mt-1 text-sm text-fd-muted-foreground">
+                Tes Wawasan Kebangsaan, Tes Intelegensia Umum, dan Tes Karakteristik Pribadi.
+              </p>
+            </div>
+            <a class="text-sm font-medium text-fd-primary hover:underline" href={skdRoute}>
+              Lihat semua materi SKD
+            </a>
+          </div>
+          <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {SKD_KOMPONEN.map((komponen, index) => (
+              <a
+                class="group flex flex-col rounded-xl border border-fd-border bg-fd-card p-5 text-fd-card-foreground transition-colors hover:border-fd-primary/50 hover:bg-fd-accent"
+                href={`/docs/skd/${komponen.slug}`}
+              >
+                <span class="text-xs font-medium text-fd-muted-foreground">
+                  {String(index + 1).padStart(2, '0')} · {komponen.code}
+                </span>
+                <h3 class="mt-2 font-semibold group-hover:text-fd-primary">{komponen.title}</h3>
+                <p class="mt-2 flex-1 text-sm text-fd-muted-foreground">{komponen.description}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section class="mt-14">
+          <h2 class="text-xl font-semibold md:text-2xl">6 Bidang SKB Prakom</h2>
+          <p class="mt-1 text-sm text-fd-muted-foreground">
+            Materi tiap Bidang berlaku sama untuk semua Jabatan.
+          </p>
+          <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {BIDANG.map((bidang, index) => (
+              <a
+                class="group flex flex-col rounded-xl border border-fd-border bg-fd-card p-5 text-fd-card-foreground transition-colors hover:border-fd-primary/50 hover:bg-fd-accent"
+                href={`/docs/skb-prakom/${bidang.slug}`}
+              >
+                <span class="text-xs font-medium text-fd-muted-foreground">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3 class="mt-2 font-semibold group-hover:text-fd-primary">{bidang.title}</h3>
+                <p class="mt-2 flex-1 text-sm text-fd-muted-foreground">{bidang.description}</p>
+                <span class="mt-4 text-xs font-medium text-fd-muted-foreground">
+                  {bidang.jabatan.includes('terampil') ? 'Ahli Pertama & Terampil' : 'Ahli Pertama'}
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section class="mt-14 grid gap-4 md:grid-cols-2">
+          <div class="rounded-xl border border-fd-border bg-fd-card p-5 text-fd-card-foreground">
+            <h2 class="font-semibold">Pranata Komputer Ahli Pertama</h2>
+            <p class="mt-2 text-sm text-fd-muted-foreground">
+              Mengujikan seluruh 6 Bidang: IT Enterprise, Manajemen Layanan TI, Pengelolaan Data,
+              Manajemen Risiko TI, Infrastruktur TI, serta Sistem Informasi dan Multimedia.
+            </p>
+          </div>
+          <div class="rounded-xl border border-fd-border bg-fd-card p-5 text-fd-card-foreground">
+            <h2 class="font-semibold">Pranata Komputer Terampil</h2>
+            <p class="mt-2 text-sm text-fd-muted-foreground">
+              Mengujikan 4 Bidang: {terampilBidang.map((bidang) => bidang.title).join(', ')}.
+            </p>
+          </div>
+        </section>
+
+        <p class="mt-10 rounded-xl border border-fd-border bg-fd-secondary p-4 text-sm text-fd-secondary-foreground">
+          Disclaimer: materi di situs ini adalah ringkasan belajar mandiri, bukan bocoran atau soal
+          resmi SKD maupun SKB. Selalu cocokkan dengan sumber resmi dari instansi terkait.
+        </p>
+      </div>
+    </main>
   </Home>
 </Layout>

@@ -1,24 +1,71 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import '@/styles/global.css';
+import {
+  appName,
+  defaultOgImage,
+  siteDescription,
+  siteLocale,
+  themeColorDark,
+  themeColorLight,
+  toAbsoluteUrl,
+} from '@/lib/shared';
 
 interface Props {
   title: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
 }
 
-const { title, description, image } = Astro.props;
+const {
+  title,
+  description = siteDescription,
+  image = defaultOgImage,
+  imageAlt = title,
+  type = 'website',
+  noindex = false,
+} = Astro.props;
+
+const canonicalUrl = toAbsoluteUrl(Astro.url.pathname, Astro.site);
+const imageUrl = toAbsoluteUrl(image, Astro.site);
+const robots = noindex ? 'noindex, nofollow' : 'index, follow';
 ---
 
-<html lang="en" transition:animate="none">
+<html lang="id" transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="application-name" content={appName} />
+    <meta name="apple-mobile-web-app-title" content={appName} />
+    <meta name="theme-color" content={themeColorLight} media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content={themeColorDark} media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
     <title>{title}</title>
-    {description && <meta name="description" content={description} />}
-    {image && <meta property="og:image" content={image} />}
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={appName} />
+    <meta property="og:locale" content={siteLocale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <ClientRouter />
   </head>
   <body class="flex flex-col min-h-screen">

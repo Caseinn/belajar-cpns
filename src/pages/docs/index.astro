@@ -1,0 +1,21 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { skdRoute } from '@/lib/shared';
+---
+
+<Layout
+  title="Mengalihkan — Belajar CPNS"
+  description="Halaman pengalihan menuju materi SKD."
+  noindex
+>
+  <meta http-equiv="refresh" content={`0; url=${skdRoute}`} />
+  <main class="flex flex-1 items-center justify-center p-8 text-sm text-fd-muted-foreground">
+    <p>
+      Mengalihkan ke{' '}
+      <a class="text-fd-primary underline" href={skdRoute}>
+        materi SKD
+      </a>
+      .
+    </p>
+  </main>
+</Layout>

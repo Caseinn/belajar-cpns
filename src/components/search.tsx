@@ -10,13 +10,15 @@ import {
 } from 'fumadocs-ui/components/dialog/search';
 import type { SharedProps } from 'fumadocs-ui/contexts/search';
 import { useStaticSearch } from 'fumadocs-core/search/client';
-import { useI18n } from 'fumadocs-ui/contexts/i18n';
 
+/**
+ * Static search dialog powered by the generated search index.
+ *
+ * @param props - Shared search dialog props from Fumadocs.
+ * @returns The search dialog.
+ */
 export default function DefaultSearchDialog(props: SharedProps) {
-  const { locale } = useI18n(); // (optional) for i18n
-  const search = useStaticSearch({
-    locale,
-  });
+  const search = useStaticSearch();
 
   return (
     <SearchDialog {...search} {...props}>
