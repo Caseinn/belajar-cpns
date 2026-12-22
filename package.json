@@ -10,7 +10,13 @@
     "start": "astro dev",
     "types:check": "astro sync && tsc --noEmit",
     "astro": "astro",
-    "lint": "oxlint"
+    "lint": "oxlint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{js,mjs,cjs,jsx,ts,tsx,json,md,mdx,astro,css}": "prettier --write"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
@@ -28,8 +34,11 @@
     "@types/mdx": "^2.0.14",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "oxlint": "^1.96.0",
+    "prettier": "^3.10.3",
     "tailwindcss": "^4.3.5",
-    "typescript": "^7.1.2",
-    "oxlint": "^1.96.0"
+    "typescript": "^7.1.2"
   }
 }
