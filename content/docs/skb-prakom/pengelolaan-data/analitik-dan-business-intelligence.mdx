@@ -1,0 +1,131 @@
+---
+title: Analitik dan Business Intelligence
+description: OLAP, metrik, dasbor, dan penyajian wawasan untuk pengambilan keputusan.
+---
+
+## Ringkasan
+
+Analitik dan business intelligence (BI) mengubah data menjadi wawasan yang membantu pengambilan keputusan. BI berfokus pada pelaporan dan pemantauan kinerja, sedangkan analitik mencakup eksplorasi lanjutan seperti analitik prediktif dan preskriptif.
+
+Tujuannya bukan sekadar membuat banyak grafik, melainkan menjawab pertanyaan yang benar dengan data yang dapat dipercaya sehingga keputusan lebih cepat dan lebih tepat.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan seorang detektif membaca catatan kasus. Catatan mentah adalah data; papan yang berisi
+  garis waktu dan hubungan antarbukti adalah analitik. Detektif lalu memilih petunjuk penting untuk
+  mengambil keputusan. Dasbor BI adalah papan petunjuk itu, bukan tumpukan seluruh arsip.
+</Callout>
+
+## Pembahasan
+
+### Empat Tingkat Analitik
+
+Analitik biasanya dibagi menjadi empat tingkat dari yang paling sederhana hingga paling maju.
+
+<Tabs items={['Deskriptif', 'Diagnostik', 'Prediktif', 'Preskriptif']}>
+<Tab value="Deskriptif">
+
+Menjawab "apa yang terjadi?" Contohnya laporan jumlah permohonan layanan per bulan.
+
+</Tab>
+<Tab value="Diagnostik">
+
+Menjawab "mengapa terjadi?" Contohnya menemukan bahwa keterlambatan naik di kantor yang kekurangan petugas.
+
+</Tab>
+<Tab value="Prediktif">
+
+Menjawab "apa yang mungkin terjadi?" Contohnya memperkirakan lonjakan permohonan menjelang akhir tahun.
+
+</Tab>
+<Tab value="Preskriptif">
+
+Menjawab "tindakan apa yang sebaiknya diambil?" Contohnya merekomendasikan penambahan petugas pada periode tertentu.
+
+</Tab>
+</Tabs>
+
+### OLAP dan Data Multidimensi
+
+OLAP (On-Line Analytical Processing) adalah cara mengagregasi dan mengeksplorasi data multidimensi, misalnya melihat permohonan per wilayah, per bulan, dan per jenis layanan sekaligus. Struktur dimensi dan ukuran ini sering disebut data cube. Query analitik biasanya berupa agregasi, pengelompokan, dan filter atas data bervolume besar.
+
+Pemisahan pemrosesan analitik dari aplikasi transaksional mencegah beban laporan mengganggu operasional. ETL atau ELT memindahkan data dari sistem operasional ke gudang data agar siap dianalisis.
+
+### Metrik dan Indikator
+
+Metrik yang baik memiliki definisi tunggal, sumber data yang jelas, dan pemilik. Key performance indicator (KPI) atau indikator kinerja utama terhubung dengan sasaran organisasi. Tanpa definisi yang dipahami bersama, dasbor menghasilkan angka yang diperdebatkan alih-alih keputusan.
+
+### Dasbor dan Visualisasi
+
+Visualisasi dipilih sesuai pesan yang ingin disampaikan. Grafik batang untuk perbandingan, grafik garis untuk tren, peta untuk sebaran geografis, dan tabel untuk detail. Dasbor sebaiknya ringkas, memungkinkan pengguna memeriksa dari ringkasan ke rincian, dan tidak penuh grafik yang saling berebut perhatian.
+
+<Steps>
+<Step>
+
+**Tetapkan Pertanyaan Keputusan**
+
+Mulai dari keputusan apa yang ingin dibantu, bukan dari grafik apa yang bisa dibuat.
+
+</Step>
+<Step>
+
+**Pastikan Data dan Definisi**
+
+Gunakan data yang sudah tervalidasi serta definisi metrik yang disepakati lintas unit.
+
+</Step>
+<Step>
+
+**Rancang Tampilan**
+
+Susun informasi dari ringkasan ke rincian, beri konteks pembanding, dan hindari visual yang menyesatkan.
+
+</Step>
+<Step>
+
+**Tinjau Bersama Pengguna**
+
+Periksa apakah pengguna memahami angka dan bisa bertindak berdasarkan dasbor; perbaiki sesuai masukan.
+
+</Step>
+</Steps>
+
+## Poin Kunci
+
+- BI berfokus pada pelaporan dan pemantauan kinerja berbasis data.
+- OLAP menyajikan data multidimensi untuk analisis.
+- Analitik mencakup tingkat deskriptif, diagnostik, prediktif, dan preskriptif.
+- Setiap metrik perlu definisi tunggal dan pemilik.
+- Visualisasi yang tepat membantu pengguna mengambil keputusan.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  Dasbor yang penuh grafik belum tentu informatif. Jika setiap unit memakai definisi berbeda untuk
+  angka yang sama, tampilan justru memperkuat perdebatan.
+</Callout>
+
+## Contoh Nyata
+
+Dasbor layanan publik menampilkan tren permohonan per bulan (deskriptif), menemukan kenaikan keterlambatan di wilayah tertentu (diagnostik), memproyeksikan beban bulan depan (prediktif), lalu merekomendasikan penambahan petugas di kantor yang padat (preskriptif).
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu BI?">
+    **BI (Business Intelligence)** adalah kumpulan proses dan teknologi untuk mengubah data menjadi
+    informasi dan wawasan bagi pengambilan keputusan, terutama melalui pelaporan dan dasbor.
+  </Accordion>
+  <Accordion title="Apa Itu OLAP?">
+    **OLAP (On-Line Analytical Processing)** adalah teknik mengagregasi dan mengeksplorasi data
+    multidimensi, berbeda dari pemrosesan transaksi operasional.
+  </Accordion>
+  <Accordion title="Apa Itu KPI?">
+    **KPI (Key Performance Indicator)** adalah indikator utama yang menunjukkan seberapa baik
+    organisasi atau layanan mencapai sasaran. KPI yang baik terukur, memiliki definisi jelas, dan
+    memiliki pemilik.
+  </Accordion>
+  <Accordion title="Apa Itu Data Cube?">
+    **Data cube** adalah kumpulan ukuran yang disusun menurut beberapa dimensi, misalnya jumlah
+    permohonan menurut wilayah, waktu, dan jenis layanan.
+  </Accordion>
+</Accordions>

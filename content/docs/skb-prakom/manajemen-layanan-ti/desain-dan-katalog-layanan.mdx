@@ -1,0 +1,120 @@
+---
+title: Desain dan Katalog Layanan
+description: Katalog layanan, paket layanan, SLA, OLA, underpinning contract, utility, dan warranty.
+---
+
+## Ringkasan
+
+Desain layanan adalah tahap menyusun bentuk akhir layanan agar sesuai kebutuhan pengguna, biaya, dan target kualitas. Hasil pentingnya adalah katalog layanan, yaitu daftar resmi layanan yang ditawarkan, beserta perjanjian tingkat layanan yang mengatur janji kualitas secara terukur.
+
+Tanpa desain yang jelas, penyedia teknologi informasi (TI) dan pengguna bisa punya harapan berbeda. Pengguna merasa layanan lambat, sementara tim TI merasa sudah menyelesaikan pekerjaan sesuai kemampuan. Perjanjian dan katalog menutup celah harapan itu.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan membeli paket pengiriman. Penjual menuliskan apa yang dikirim, berapa lama sampainya,
+  apakah ada asuransi, dan bagaimana cara menghubungi layanan pelanggan. Katalog layanan TI adalah
+  "menu pengiriman" itu; SLA adalah janji waktu dan kualitas yang tertulis di nota pembelian.
+</Callout>
+
+## Pembahasan
+
+### Katalog Layanan dan Paket Layanan
+
+Katalog layanan memuat nama layanan, deskripsi, pengguna yang dituju, cara meminta, biaya atau tarif bila ada, dan kontak dukungan. Paket layanan menggabungkan satu atau beberapa layanan dengan tingkat layanan tertentu. Misalnya paket "Akun Pegawai" mencakup akun surel, akses intranet, dan dukungan reset kata sandi.
+
+### SLA, OLA, dan Underpinning Contract
+
+Ketiga istilah ini sering muncul dalam desain layanan, dan harus saling konsisten.
+
+<Tabs items={['SLA', 'OLA', 'Underpinning Contract']}>
+<Tab value="SLA">
+
+**Service Level Agreement (SLA)** adalah kesepakatan tertulis antara penyedia layanan dan pelanggan tentang tingkat layanan yang diukur, seperti waktu tanggap dan waktu penyelesaian.
+
+</Tab>
+<Tab value="OLA">
+
+**Operational Level Agreement (OLA)** adalah kesepakatan internal antara unit pendukung untuk saling menunjang pencapaian SLA. Contohnya tim jaringan berjanji menyelesaikan uji jaringan dalam 30 menit.
+
+</Tab>
+<Tab value="Underpinning Contract">
+
+**Underpinning Contract (UC)** adalah kontrak dengan pihak ketiga yang memasok layanan pendukung. Kontrak ini harus sejalan dengan janji dalam SLA.
+
+</Tab>
+</Tabs>
+
+### Isi SLA yang Baik
+
+SLA sebaiknya memuat cakupan layanan, jam dukungan, definisi ketersediaan, waktu tanggap dan waktu selesai, metode pengukuran, pelaporan, serta tanggung jawab kedua pihak. Target harus realistis dan dapat diverifikasi. Misalnya "secepatnya" bukan target yang terukur; "respons 15 menit pada jam kerja" jauh lebih jelas.
+
+### Tujuh Aspek Desain
+
+Desain layanan dapat mempertimbangkan tujuh aspek: layanan atau produk, manajemen risiko, sumber daya dan kapabilitas, kepatuhan, tempat, pemangku kepentingan, serta komunikasi. Aspek ini membantu memastikan layanan benar-benar siap dijalankan setelah dirancang, bukan hanya siap di atas kertas.
+
+<Steps>
+<Step>
+
+**Kenali Kebutuhan Pengguna**
+
+Pelajari tugas pengguna, jam sibuk, dan hambatan yang ingin dihilangkan layanan.
+
+</Step>
+<Step>
+
+**Rancang Layanan dan Tingkat Layanan**
+
+Tetapkan paket layanan, SLA, kebutuhan dukungan, dan jalur eskalasi.
+
+</Step>
+<Step>
+
+**Siapkan Sumber Daya dan Mitra**
+
+Pastikan perangkat, orang, dan kontrak pendukung tersedia dan selaras.
+
+</Step>
+<Step>
+
+**Uji dan Siapkan Peluncuran**
+
+Uji kesiapan layanan, latih pengguna, dan siapkan komunikasi peluncuran.
+
+</Step>
+</Steps>
+
+## Poin Kunci
+
+- Katalog layanan adalah daftar resmi layanan yang disediakan.
+- SLA mengikat penyedia dan pelanggan; OLA dan UC harus selaras dengannya.
+- SLA harus spesifik, terukur, dan realistis.
+- Desain layanan mempertimbangkan risiko, sumber daya, kepatuhan, dan pengalaman pengguna.
+- Paket layanan memudahkan pengguna memahami apa yang mereka dapatkan.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  SLA tidak sama dengan OLA. SLA berjanji kepada pelanggan, sedangkan OLA adalah janji antarunit
+  internal. Jika OLA tidak mendukung SLA, janji kepada pelanggan akan sulit ditepati.
+</Callout>
+
+## Contoh Nyata
+
+Aplikasi persuratan memiliki SLA waktu tanggap 15 menit dan waktu pemulihan 4 jam pada jam kerja. Tim jaringan memiliki OLA untuk melakukan uji koneksi maksimal 30 menit, sedangkan vendor server memiliki kontrak yang menjamin respons teknis 24 jam. Ketiga angka dicek agar tidak saling bertentangan.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu SLA, OLA, dan UC?">
+    **SLA (Service Level Agreement)** adalah janji layanan kepada pelanggan. **OLA (Operational
+    Level Agreement)** adalah janji antarunit internal. **UC (Underpinning Contract)** adalah
+    kontrak dengan mitra pihak ketiga.
+  </Accordion>
+  <Accordion title="Apa Itu Katalog Layanan?">
+    **Katalog layanan** adalah daftar resmi layanan TI yang dapat diminta pengguna, lengkap dengan
+    deskripsi, cara meminta, dan kontaknya.
+  </Accordion>
+  <Accordion title="Mengapa Layanan Perlu Paket?">
+    **Paket layanan** mengelompokkan beberapa komponen layanan dengan level layanan tertentu agar
+    pengguna memperoleh janji yang jelas, bukan sekadar daftar fitur terpisah.
+  </Accordion>
+</Accordions>

@@ -1,0 +1,125 @@
+---
+title: Perlakuan dan Pengendalian Risiko
+description: Menghindari, mengurangi, memindahtangankan, dan menerima risiko; jenis pengendalian.
+---
+
+## Ringkasan
+
+Perlakuan risiko adalah upaya memilih dan menjalankan tindakan untuk mengubah tingkat risiko agar sesuai dengan selera risiko organisasi. Pengendalian adalah sarana konkret yang membuat risiko berkurang, misalnya kebijakan, prosedur, teknologi, atau pengaturan organisasi.
+
+Perlakuan risiko tidak selalu berupa pembelian teknologi. Sering kali tindakan paling efektif adalah mengubah proses, melatih orang, atau memisahkan tugas agar kesalahan sulit terjadi.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan melindungi rumah dari kebakaran. Anda bisa tidak menyalakan api di dekat bahan mudah
+  terbakar (menghindari), memasang detektor asap dan alat pemadam (mengurangi), membeli asuransi
+  kebakaran (memindahtangankan), atau tetap menerima risiko kebakaran kecil karena rumah sudah punya
+  banyak pintu keluar dan pemantauan (menerima). Semua tindakan itu masuk akal sesuai tingkat risiko
+  dan biaya.
+</Callout>
+
+## Pembahasan
+
+### Empat Respons Risiko
+
+<Tabs items={['Menghindari', 'Mengurangi', 'Memindahtangankan', 'Menerima']}>
+<Tab value="Menghindari">
+
+Menghentikan atau mengubah aktivitas yang memunculkan risiko. Contohnya tidak menyimpan data pribadi yang tidak diperlukan oleh layanan.
+
+</Tab>
+<Tab value="Mengurangi">
+
+Menurunkan kemungkinan atau dampak melalui pengendalian. Contohnya memasang enkripsi, pemantauan akses, dan pencadangan data.
+
+</Tab>
+<Tab value="Memindahtangankan">
+
+Membagi risiko dengan pihak lain melalui kontrak atau asuransi. Contohnya asuransi siber atau klausul ganti rugi pada vendor.
+
+</Tab>
+<Tab value="Menerima">
+
+Sengaja menanggung risiko yang tersisa dengan pemantauan. Biasanya dipilih jika risiko rendah atau biaya pengendalian tidak sebanding.
+
+</Tab>
+</Tabs>
+
+Memindahtangankan risiko tidak menghilangkan tanggung jawab organisasi atas layanan. Kontrak dan kinerja pihak ketiga tetap harus dikelola.
+
+### Jenis Pengendalian
+
+- **Preventif**: mencegah kejadian terjadi, misalnya pemisahan tugas, konfigurasi aman, dan pelatihan pengguna.
+- **Detektif**: menemukan kejadian saat atau setelah terjadi, misalnya pencatatan audit dan pemantauan anomali.
+- **Korektif**: memulihkan keadaan setelah kejadian, misalnya pemulihan dari backup dan prosedur tanggap insiden.
+- **Pengalihan**: memindahkan dampak finansial atau operasional melalui asuransi atau kontrak.
+
+Pengendalian sebaiknya proporsional dengan risiko, biaya-manfaatnya wajar, dan dapat diuji. Prinsip layered defense (pengendalian berlapis) mengurangi ketergantungan pada satu kontrol tunggal.
+
+### Menentukan Perlakuan yang Tepat
+
+<Steps>
+<Step>
+
+**Bandingkan dengan Selera Risiko**
+
+Tentukan apakah risiko berada di atas, di bawah, atau tepat pada batas yang dapat diterima organisasi.
+
+</Step>
+<Step>
+
+**Pilih Respons yang Proporsional**
+
+Pertimbangkan biaya, kecepatan, dampak pada pengguna, dan ketersediaan solusi. Terkadang kombinasi beberapa respons lebih tepat.
+
+</Step>
+<Step>
+
+**Tetapkan Pemilik dan Tenggat**
+
+Setiap pengendalian harus memiliki pemilik yang memantau pelaksanaan dan tanggal evaluasi.
+
+</Step>
+<Step>
+
+**Nilai Ulang Risiko Residual**
+
+Pastikan risiko yang tersisa berada dalam batas toleransi. Jika masih tinggi, perlu perlakuan lanjutan atau persetujuan risiko formal.
+
+</Step>
+</Steps>
+
+## Poin Kunci
+
+- Respons risiko: hindari, kurangi, pindahtangankan, terima.
+- Pengendalian dapat bersifat preventif, detektif, korektif, atau pengalihan.
+- Pengendalian harus proporsional, berlapis, dan dapat diuji.
+- Risiko residual tetap perlu dipantau dan disetujui secara formal bila tinggi.
+- Pindah tangan risiko tidak menghapus tanggung jawab layanan.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  Menerima risiko bukan berarti mengabaikan risiko. Menerima risiko adalah keputusan sadar disertai
+  pemantauan dan persetujuan pihak yang berwenang.
+</Callout>
+
+## Contoh Nyata
+
+Risiko kebocoran data pada laptop pegawai ditangani dengan enkripsi disk dan kebijakan penggunaan perangkat (preventif), pemantauan akses (detektif), prosedur penghapusan data saat laptop dikembalikan (korektif), serta asuransi siber untuk dampak finansial. Setelah kontrol terpasang, risiko residual dinilai rendah dan dipantau berkala.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu Pengendalian Berlapis?">
+    **Layered defense** atau pengendalian berlapis adalah penerapan beberapa kontrol berbeda agar
+    kegagalan satu lapisan tidak langsung membuka seluruh risiko.
+  </Accordion>
+  <Accordion title="Apa Itu Risiko Residual?">
+    **Risiko residual** adalah tingkat risiko yang masih tersisa setelah pengendalian diterapkan dan
+    berjalan.
+  </Accordion>
+  <Accordion title="Apa Itu Pemisahan Tugas?">
+    **Pemisahan tugas** (separation of duties) membagi kewajiban penting ke lebih dari satu orang
+    agar satu orang tidak dapat melakukan kesalahan atau penyalahgunaan tanpa terdeteksi.
+  </Accordion>
+</Accordions>

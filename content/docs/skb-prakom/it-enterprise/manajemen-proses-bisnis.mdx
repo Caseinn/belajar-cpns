@@ -1,0 +1,133 @@
+---
+title: Manajemen Proses Bisnis
+description: Siklus hidup proses bisnis, BPMN, pemetaan proses, dan perbaikan proses.
+---
+
+## Ringkasan
+
+Proses bisnis adalah rangkaian aktivitas yang mengubah masukan menjadi keluaran yang bernilai bagi pengguna. Contoh sederhananya adalah proses pengajuan cuti: pegawai mengisi formulir, atasan menyetujui, lalu bagian kepegawaian memperbarui data. Manajemen proses bisnis atau business process management (BPM) adalah disiplin untuk merancang, menjalankan, memantau, dan memperbaiki proses seperti ini.
+
+BPM penting karena proses yang rumit dan penuh persetujuan berulang membuat layanan lambat. Dengan memetakan proses, organisasi bisa melihat hambatan, menghapus langkah yang tidak perlu, dan mengotomasi bagian yang berulang.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan antrean di loket layanan. Jika setiap orang harus bolak-balik ke lima loket berbeda,
+  antrean akan panjang. BPM membantu menggambar alur loket itu, menemukan loket yang menjadi
+  hambatan, lalu menata ulang alur agar semua orang cukup datang ke satu loket atau menyelesaikan
+  sebagian urusan secara online.
+</Callout>
+
+## Pembahasan
+
+### Siklus Hidup BPM
+
+BPM bukan kegiatan sekali selesai. Ia berputar dalam siklus yang terus diperbaiki.
+
+<Steps>
+<Step>
+
+**Perancangan**
+
+Tentukan tujuan proses, pemilik proses, aktivitas, aturan, dan ukuran kinerja. Pastikan proses memiliki awal, akhir, dan keluaran yang jelas.
+
+</Step>
+<Step>
+
+**Pemodelan**
+
+Gambarkan alur proses dengan notasi standar agar mudah dibaca semua pihak. Model ini menjadi alat komunikasi antara tim bisnis dan tim teknologi informasi (TI).
+
+</Step>
+<Step>
+
+**Pelaksanaan**
+
+Jalankan proses, baik secara manual, semi-otomatis, maupun melalui sistem workflow. Setiap pelaksana harus tahu perannya.
+
+</Step>
+<Step>
+
+**Pemantauan**
+
+Ukur waktu siklus, jumlah kesalahan, beban kerja, dan kepatuhan. Data ini menunjukkan bagian mana yang perlu diperbaiki.
+
+</Step>
+<Step>
+
+**Optimasi**
+
+Hilangkan hambatan, duplikasi, dan aktivitas tanpa nilai tambah, lalu kembali ke tahap perancangan untuk perbaikan berikutnya.
+
+</Step>
+</Steps>
+
+### Mengenal BPMN
+
+Business Process Model and Notation (BPMN) adalah standar simbol untuk menggambar proses bisnis. Simbol utamanya meliputi:
+
+- **Event**: kejadian awal, antara, atau akhir, seperti "formulir diterima".
+- **Activity**: pekerjaan atau tugas yang dilakukan, seperti "verifikasi berkas".
+- **Gateway**: titik percabangan atau penggabungan, misalnya "berkas lengkap? ya atau tidak".
+- **Sequence Flow**: panah yang menunjukkan urutan aktivitas.
+- **Pool dan Lane**: pembagian partisipan dan peran, misalnya loket, verifikator, dan atasan.
+
+Dengan BPMN, diagram proses menjadi lebih mudah dibaca daripada cerita panjang dalam paragraf.
+
+### Pemetaan Proses
+
+Pemetaan proses dapat dilakukan bertingkat. Peta paling atas menggambarkan proses utama organisasi, lalu dipecah menjadi subproses, lalu menjadi langkah kerja harian. Untuk setiap langkah, catat pemilik, masukan, keluaran, sistem pendukung, waktu, dan titik keputusan. Cara ini membantu tim menemukan siapa yang menunggu siapa dan di mana data harus diketik ulang.
+
+### Analisis dan Perbaikan
+
+Teknik analisis yang umum dipakai adalah identifikasi bottleneck (titik macet), pengukuran cycle time (waktu satu putaran proses), analisis akar masalah, dan penghapusan aktivitas yang tidak menambah nilai. Perbaikan bisa berupa penyederhanaan persetujuan, otomasi langkah berulang, atau perancangan ulang proses secara menyeluruh yang disebut business process reengineering (BPR).
+
+<Tabs items={['Perbaikan Bertahap', 'Perancangan Ulang']}>
+<Tab value="Perbaikan Bertahap">
+
+Memperbaiki proses yang ada tanpa mengubah tujuan besarnya. Contohnya mengurangi satu lapisan tanda tangan atau menggabungkan dua formulir. Cocok jika risiko perubahan harus kecil.
+
+</Tab>
+<Tab value="Perancangan Ulang">
+
+Merancang proses dari awal berdasarkan tujuan dan kebutuhan pengguna, lalu membuang langkah lama yang tidak lagi relevan. Cocok jika proses lama sudah sangat rumit dan lambat.
+
+</Tab>
+</Tabs>
+
+## Poin Kunci
+
+- BPM mengelola proses secara berkelanjutan melalui siklus rancang, model, jalan, pantau, dan optimasi.
+- BPMN menstandarkan notasi alur proses agar mudah dibaca lintas peran.
+- Setiap proses perlu pemilik, ukuran kinerja, dan batas yang jelas.
+- Perbaikan proses dimulai dari pemahaman hambatan dan kebutuhan pengguna.
+- Proses yang tidak dipantau sulit diperbaiki secara objektif.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  BPMN adalah alat untuk menggambar proses, bukan metodenya. Menggambar diagram yang rapi belum
+  tentu memperbaiki proses. Perbaikan datang dari analisis hambatan dan pengukuran, bukan dari
+  banyaknya simbol di diagram.
+</Callout>
+
+## Contoh Nyata
+
+Proses pengajuan cuti sebelumnya memerlukan lima tanda tangan berurutan. Setelah dipetakan dengan BPMN dan diukur waktu tunggunya, instansi membuat aturan bahwa cuti di bawah dua hari cukup disetujui atasan langsung melalui workflow digital. Waktu persetujuan turun, dan data cuti tetap masuk ke sistem kepegawaian tanpa input ulang.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Bedanya BPM dan BPMN?">
+    **BPM (Business Process Management)** adalah disiplin pengelolaan proses secara menyeluruh.
+    **BPMN (Business Process Model and Notation)** adalah standar simbol untuk menggambar proses.
+    BPM adalah cara mengelola; BPMN adalah bahasa gambarnya.
+  </Accordion>
+  <Accordion title="Apa Itu BPR?">
+    **BPR (Business Process Reengineering)** adalah perancangan ulang proses secara mendasar dan
+    menyeluruh, bukan sekadar memperbaiki langkah kecil yang sudah ada.
+  </Accordion>
+  <Accordion title="Apa Itu Bottleneck?">
+    **Bottleneck** atau titik macet adalah bagian proses yang kapasitasnya paling lambat sehingga
+    menahan seluruh alur. Memperbaiki bagian lain tanpa menyelesaikan titik macet sering tidak
+    mempercepat hasil akhir.
+  </Accordion>
+</Accordions>

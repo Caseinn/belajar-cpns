@@ -1,0 +1,122 @@
+---
+title: Server, Storage, dan Virtualisasi
+description: Sistem operasi server, hypervisor, container, RAID, SAN/NAS, dan backup.
+---
+
+## Ringkasan
+
+Server adalah komputer yang menyediakan layanan bagi pengguna dan aplikasi lain. Penyimpanan atau storage menyimpan data dan berkas secara andal. Virtualisasi adalah teknik menjalankan banyak sistem di atas satu perangkat keras agar pemanfaatannya lebih efisien.
+
+Memahami ketiganya penting karena banyak layanan bergantung pada server yang dikelola benar, penyimpanan yang tidak kehilangan data, dan virtualisasi yang memudahkan pemulihan serta penambahan kapasitas.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan sebuah gedung apartemen. Perangkat keras adalah gedungnya, hypervisor adalah pengelola
+  yang membagi ruang menjadi banyak unit apartemen (mesin virtual), dan container seperti kamar sewa
+  yang lebih kecil dan ringan karena berbagi fasilitas umum gedung. Penyimpanan seperti gudang
+  penghuni: ada lemari pribadi (disk lokal), gudang bersama (NAS), dan lorong khusus barang (SAN).
+  RAID adalah menggandakan sebagian kunci agar kehilangan satu kunci tidak membuka atau
+  menghilangkan semuanya.
+</Callout>
+
+## Pembahasan
+
+### Server dan Sistem Operasi Server
+
+Server dapat berupa mesin fisik atau mesin virtual. Sistem operasi server seperti Linux atau Windows Server mengelola pengguna, izin, layanan (service), pembaruan keamanan, dan pencatatan aktivitas. Tugas dasar administrator mencakup pengelolaan akun, pemantauan sumber daya CPU (Central Processing Unit), memori, disk, jaringan, serta pembaruan berkala.
+
+### Virtualisasi dan Container
+
+<Tabs items={['Mesin Virtual', 'Container']}>
+<Tab value="Mesin Virtual">
+
+**Hypervisor** memisahkan sistem operasi tamu dari perangkat keras fisik. Setiap mesin virtual membawa sistem operasinya sendiri sehingga isolasinya kuat, tetapi lebih berat. Hypervisor tipe 1 berjalan langsung di perangkat keras; tipe 2 berjalan di atas sistem operasi host.
+
+</Tab>
+<Tab value="Container">
+
+**Container** mengemas aplikasi dan dependensinya dalam satu unit yang berjalan di atas sistem operasi host tanpa hypervisor penuh. Container lebih ringan dan cepat dimulai, tetapi berbagi kernel sehingga isolasi keamanannya perlu diperhatikan. Orkestrasi seperti Kubernetes mengatur skala, penempatan, dan pemulihan layanan.
+
+</Tab>
+</Tabs>
+
+### Penyimpanan dan RAID
+
+- **RAID (Redundant Array of Independent Disks)** menggabungkan beberapa disk untuk kinerja atau ketahanan. RAID 0 menekankan kecepatan tanpa redundansi; RAID 1 mencerminkan data; RAID 5 dan 6 memakai paritas; RAID 10 menggabungkan mirroring dan striping.
+- **NAS (Network Attached Storage)** menyediakan berbagi berkas melalui jaringan pada tingkat berkas.
+- **SAN (Storage Area Network)** menyediakan blok penyimpanan melalui jaringan khusus.
+- **Penyimpanan objek** menyimpan data sebagai objek dengan metadata dan skala besar.
+
+RAID bukan pengganti backup. RAID melindungi dari kegagalan sebagian disk, tetapi tidak melindungi dari penghapusan tidak sengaja, ransomware, atau bencana yang menghancurkan seluruh perangkat.
+
+### Pola Pengelolaan Dasar
+
+<Steps>
+<Step>
+
+**Siapkan Sistem dan Akun**
+
+Instal sistem operasi, perbarui keamanan, buat akun administrasi terpisah, dan aktifkan pencatatan log.
+
+</Step>
+<Step>
+
+**Konfigurasi Penyimpanan dan Backup**
+
+Tentukan RAID, pembagian volume, jadwal backup, retensi, dan lokasi backup terpisah.
+
+</Step>
+<Step>
+
+**Uji Pemulihan**
+
+Pastikan backup benar-benar dapat dipulihkan, bukan hanya berhasil dibuat.
+
+</Step>
+<Step>
+
+**Pantau dan Perbarui**
+
+Pantau kapasitas, kinerja, dan kesehatan disk; terapkan pembaruan pada jadwal yang terkendali.
+
+</Step>
+</Steps>
+
+## Poin Kunci
+
+- Server membutuhkan pengelolaan akun, layanan, pembaruan, dan pemantauan.
+- Hypervisor dan container adalah dua pendekatan virtualisasi dengan karakter berbeda.
+- RAID mendukung kinerja atau redundansi, bukan backup.
+- Backup harus disimpan terpisah dan diuji pemulihannya.
+- NAS, SAN, dan penyimpanan objek melayani kebutuhan akses dan skala yang berbeda.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  RAID dan backup bukan hal yang sama. RAID melindungi dari kegagalan disk; backup melindungi dari
+  kehilangan data karena kesalahan manusia, serangan, atau bencana.
+</Callout>
+
+## Contoh Nyata
+
+Aplikasi layanan memakai tiga mesin virtual di belakang load balancer. Data disimpan pada penyimpanan bersama dengan RAID 6, disalin ke lokasi cadangan setiap malam, dan diuji pemulihan triwulanan. Di lingkungan pengembangan, beberapa layanan mikro berjalan dalam container agar penempatannya cepat dan hemat.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu RAID?">
+    **RAID (Redundant Array of Independent Disks)** adalah teknik menggabungkan beberapa disk untuk
+    meningkatkan kinerja, redundansi, atau keduanya.
+  </Accordion>
+  <Accordion title="Apa Itu Hypervisor?">
+    **Hypervisor** adalah perangkat lunak yang menciptakan dan menjalankan mesin virtual di atas
+    perangkat keras fisik.
+  </Accordion>
+  <Accordion title="Apa Itu SAN dan NAS?">
+    **SAN (Storage Area Network)** memberi akses penyimpanan tingkat blok melalui jaringan khusus.
+    **NAS (Network Attached Storage)** memberi akses berkas melalui jaringan umum.
+  </Accordion>
+  <Accordion title="Apa Itu Snapshot?">
+    **Snapshot** adalah salinan keadaan sistem atau penyimpanan pada titik waktu tertentu yang
+    berguna untuk pemulihan cepat atau pengujian perubahan.
+  </Accordion>
+</Accordions>

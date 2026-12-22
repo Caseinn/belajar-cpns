@@ -1,0 +1,122 @@
+---
+title: Kontinuitas dan Ketersediaan Layanan
+description: Ketersediaan, rencana kontinuitas layanan, pemulihan bencana, dan pengujian.
+---
+
+## Ringkasan
+
+Ketersediaan layanan teknologi informasi (TI) adalah seberapa besar kemungkinan layanan bisa dipakai saat dibutuhkan. Manajemen ketersediaan memastikan layanan memenuhi target waktu operasional. Manajemen kontinuitas layanan memastikan layanan tetap dapat berjalan atau pulih dalam batas waktu yang disepakati saat terjadi gangguan besar atau bencana.
+
+Keduanya sering dianggap sama, tetapi fokusnya berbeda. Ketersediaan mengurus kesehatan layanan sehari-hari, sedangkan kontinuitas mengurus rencana darurat ketika hal terburuk terjadi.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan toko yang menjual es krim. Agar dagangan tidak meleleh setiap hari, toko memasang lemari
+  pendingin yang andal dan pemeliharaan rutin; ini seperti manajemen ketersediaan. Jika listrik
+  padam total, toko punya genset, es cadangan di tempat lain, dan prosedur darurat; ini seperti
+  manajemen kontinuitas layanan.
+</Callout>
+
+## Pembahasan
+
+### Ketersediaan
+
+Ketersediaan dihitung dari waktu layanan dapat dipakai dibandingkan dengan waktu layanan seharusnya tersedia. Faktor penentunya meliputi keandalan komponen, ketahanan terhadap kegagalan, waktu pemulihan, dan pemeliharaan terjadwal. Rancangan peningkatan dapat memakai redundansi, failover, pemantauan proaktif, dan pengurangan titik kegagalan tunggal.
+
+### Ketersediaan, Kontinuitas, dan Pemulihan Bencana
+
+<Tabs items={['Ketersediaan', 'Kontinuitas Layanan', 'Pemulihan Bencana']}>
+<Tab value="Ketersediaan">
+
+Fokus pada target uptime (waktu layanan tersedia) dan rancangan sehari-hari agar layanan jarang terganggu. Misalnya memakai server cadangan dan pemantauan kapasitas.
+
+</Tab>
+<Tab value="Kontinuitas Layanan">
+
+Fokus pada rencana agar layanan kritis tetap berjalan saat gangguan besar. Mencakup proses bisnis, manusia, prosedur darurat, dan target pemulihan.
+
+</Tab>
+<Tab value="Pemulihan Bencana">
+
+Fokus pada pemulihan infrastruktur, aplikasi, dan data setelah bencana. Misalnya memulihkan basis data dari cadangan di situs lain.
+
+</Tab>
+</Tabs>
+
+### Menyusun Rencana Kontinuitas Layanan
+
+Rencana kontinuitas layanan TI atau IT service continuity plan disusun dari kebutuhan bisnis.
+
+<Steps>
+<Step>
+
+**Analisis Dampak Bisnis**
+
+Identifikasi layanan kritikal dan lihat dampaknya dari waktu ke waktu jika layanan berhenti. Hasilnya berupa kebutuhan pemulihan, termasuk RTO dan RPO.
+
+</Step>
+<Step>
+
+**Pilih Strategi Pemulihan**
+
+Tentukan apakah layanan perlu situs cadangan panas, hangat, atau dingin, replikasi data, atau prosedur manual sementara.
+
+</Step>
+<Step>
+
+**Susun Prosedur dan Peran**
+
+Tetapkan siapa yang mengaktifkan rencana, langkah teknis pemulihan, daftar kontak, sumber daya minimum, dan komunikasi ke pemangku kepentingan.
+
+</Step>
+<Step>
+
+**Uji dan Tinjau Ulang**
+
+Uji rencana secara berkala. Catat hasilnya, perbaiki prosedur dan kapasitas yang kurang, lalu perbarui rencana saat arsitektur atau personel berubah.
+
+</Step>
+</Steps>
+
+### RTO, RPO, dan Pengujian
+
+**Recovery Time Objective (RTO)** adalah batas waktu maksimum layanan harus pulih. **Recovery Point Objective (RPO)** adalah batas kehilangan data yang dapat diterima, diukur dari titik pemulihan terakhir. Keduanya diperoleh dari kebutuhan bisnis, bukan dari kemampuan teknologi semata.
+
+Rencana harus diuji melalui uji meja, uji parsial, atau uji pemulihan penuh. Backup perlu dipastikan terjadwal sekaligus diuji pemulihannya, karena backup yang tidak pernah diuji belum tentu bisa dipakai saat dibutuhkan.
+
+## Poin Kunci
+
+- Ketersediaan terkait target uptime dan rancangan keandalan sehari-hari.
+- Kontinuitas layanan memakai RTO dan RPO dari kebutuhan bisnis.
+- Pemulihan bencana berfokus pada infrastruktur, aplikasi, dan data.
+- Rencana kontinuitas harus diuji agar terbukti dapat dijalankan.
+- Perubahan layanan dan organisasi memicu tinjauan rencana kontinuitas.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  RTO dan RPO berbeda. RTO mengukur waktu yang tersedia sampai layanan harus kembali jalan; RPO
+  mengukur seberapa banyak data yang boleh hilang. RTO 4 jam dengan RPO 15 menit berarti layanan
+  harus pulih dalam 4 jam dan data yang hilang maksimal 15 menit terakhir.
+</Callout>
+
+## Contoh Nyata
+
+Layanan keuangan harus pulih maksimal 4 jam dengan kehilangan data maksimal 15 menit. Tim menentukan replikasi basis data ke situs cadangan setiap 15 menit, menyiapkan prosedur failover, dan melakukan uji pemulihan setiap semester untuk memastikan target terpenuhi.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu RTO dan RPO?">
+    **RTO (Recovery Time Objective)** adalah batas waktu layanan harus pulih. **RPO (Recovery Point
+    Objective)** adalah batas kehilangan data yang masih dapat diterima.
+  </Accordion>
+  <Accordion title="Apa Itu Failover?">
+    **Failover** adalah perpindahan otomatis atau manual ke sistem cadangan ketika sistem utama
+    gagal, agar layanan tetap tersedia.
+  </Accordion>
+  <Accordion title="Apa Itu Situs Cadangan Panas, Hangat, dan Dingin?">
+    **Situs panas** selalu siap memproses beban kerja. **Situs hangat** memiliki perangkat dan data
+    yang perlu diaktifkan lebih dulu. **Situs dingin** hanya menyediakan tempat dan infrastruktur
+    dasar yang harus disiapkan dari awal.
+  </Accordion>
+</Accordions>

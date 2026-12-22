@@ -1,0 +1,111 @@
+---
+title: Konsep dan Tata Kelola Data
+description: DAMA-DMBOK, peran tata kelola data, kepemilikan data, dan prinsip pengelolaan data.
+---
+
+## Ringkasan
+
+Data adalah fakta mentah yang direkam, sedangkan informasi adalah data yang sudah diberi konteks sehingga bisa dipahami. Tata kelola data adalah sistem keputusan dan pengawasan yang memastikan data diperlakukan sebagai aset penting: siapa yang bertanggung jawab, aturan apa yang berlaku, dan bagaimana kualitas serta keamanannya diukur.
+
+Tanpa tata kelola data, setiap unit bisa menyimpan data pegawai dengan format berbeda, menghasilkan laporan yang saling bertentangan, dan saling menyalahkan ketika angka tidak cocok. Tata kelola memberi kejelasan aturan main sebelum data dipakai.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan sebuah perpustakaan kampus. Pustakawan tidak hanya menaruh buku di rak; ada aturan
+  pengodean, katalog, siapa yang boleh meminjam, dan siapa yang bertanggung jawab menjaga koleksi.
+  Tata kelola data adalah "aturan perpustakaan" itu untuk seluruh data organisasi.
+</Callout>
+
+## Pembahasan
+
+### Data versus Informasi
+
+| Istilah     | Makna                                               | Contoh                                                                             |
+| ----------- | --------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Data        | Fakta mentah tanpa konteks lengkap                  | Angka 7.000.000 tanggal 12 Juli                                                    |
+| Informasi   | Data yang sudah diberi konteks dan makna            | Biaya perjalanan dinas Ibu Rina pada 12 Juli sebesar Rp7.000.000                   |
+| Pengetahuan | Informasi yang dipahami dan dipakai untuk keputusan | Mencocokkan biaya itu dengan kebijakan perjalanan dinas untuk menilai kelayakannya |
+
+### Kerangka DAMA-DMBOK
+
+DAMA-DMBOK (Data Management Body of Knowledge) adalah kerangka acuan pengelolaan data dari DAMA, yaitu Data Management Association. Kerangka ini mengelompokkan pekerjaan pengelolaan data ke dalam beberapa area pengetahuan, antara lain:
+
+- Tata kelola data
+- Arsitektur data
+- Pemodelan dan perancangan data
+- Penyimpanan dan operasi data
+- Keamanan data
+- Integrasi dan interoperabilitas data
+- Dokumen dan konten
+- Data master dan referensi
+- Gudang data dan business intelligence
+- Metadata
+- Kualitas data
+
+Pengelompokan ini membantu organisasi melihat bahwa pengelolaan data bukan hanya tugas administrator basis data, tetapi mencakup aturan bisnis, arsitektur, keamanan, dan kualitas.
+
+### Peran dan Struktur Tata Kelola
+
+<Tabs items={['Pemilik Data', 'Pengelola Data', 'Forum Tata Kelola']}>
+<Tab value="Pemilik Data">
+
+**Data owner** adalah orang dari pihak bisnis yang berwenang menetapkan kebijakan, menyetujui akses, dan memastikan definisi data. Ia pemilik keputusan atas data, bukan pemilik teknis server penyimpanannya.
+
+</Tab>
+<Tab value="Pengelola Data">
+
+**Data steward** adalah orang yang sehari-hari menjaga kualitas, kelengkapan, dan makna data sesuai kebijakan pemilik data.
+
+</Tab>
+<Tab value="Forum Tata Kelola">
+
+**Forum tata kelola data** menyatukan pemilik data lintas unit untuk menyepakati definisi tunggal, menetapkan standar, menyelesaikan konflik, dan meninjau kinerja kualitas data.
+
+</Tab>
+</Tabs>
+
+### Prinsip Pengelolaan Data
+
+Prinsip yang umum dianut: data memiliki pemilik dan definisi tunggal, data diklasifikasikan berdasarkan sensitivitas, kualitas diukur dan dilaporkan, metadata dikelola, serta akses diberikan berdasarkan kebutuhan. Prinsip ini menjadi pegangan saat muncul pertanyaan seperti "unit mana yang berhak mengubah kode jabatan?" atau "kapan data pegawai lama boleh dihapus?".
+
+## Poin Kunci
+
+- Tata kelola data mengatur keputusan, peran, dan aturan pengelolaan data.
+- DAMA-DMBOK membagi pengelolaan data ke dalam area pengetahuan yang saling terkait.
+- Pemilik data dan pengelola data memiliki tanggung jawab berbeda.
+- Definisi dan standar data sebaiknya disepakati lintas unit.
+- Data adalah aset yang perlu diawat, bukan sekadar berkas di server.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  Menguasai server basis data tidak sama dengan memiliki data. Tim teknologi informasi (TI) menjaga
+  penyimpanan dan akses teknis, sedangkan pemilik data dari pihak bisnis menetapkan makna, kualitas,
+  dan kebijakan penggunaannya.
+</Callout>
+
+## Contoh Nyata
+
+Instansi menemukan tiga definisi berbeda untuk "pegawai aktif": ada yang menghitung berdasarkan status kepegawaian, ada yang berdasarkan kehadiran, dan ada yang berdasarkan kontrak. Forum tata kelola data menetapkan satu definisi resmi, mencatatnya dalam kamus data, lalu meminta semua aplikasi memakai definisi tersebut.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu DAMA-DMBOK?">
+    **DAMA** adalah Data Management Association, asosiasi profesional pengelolaan data. **DMBOK**
+    adalah Data Management Body of Knowledge, kompendium praktik pengelolaan data yang diterbitkan
+    DAMA.
+  </Accordion>
+  <Accordion title="Apa Itu Metadata?">
+    **Metadata** adalah data tentang data. Contohnya nama kolom, definisi bisnis, format tanggal,
+    sumber data, dan tanggal terakhir data diperbarui.
+  </Accordion>
+  <Accordion title="Apa Itu Data Master dan Data Referensi?">
+    **Data master** adalah data inti yang dipakai bersama, seperti data pegawai atau organisasi.
+    **Data referensi** adalah daftar nilai standar yang dipakai untuk mengelompokkan data, seperti
+    kode jenis kelamin atau kode provinsi.
+  </Accordion>
+</Accordions>
+
+## Referensi
+
+- DAMA International, DAMA-DMBOK: Data Management Body of Knowledge.

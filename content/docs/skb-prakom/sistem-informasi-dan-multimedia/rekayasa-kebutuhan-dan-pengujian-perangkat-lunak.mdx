@@ -1,0 +1,129 @@
+---
+title: Rekayasa Kebutuhan dan Pengujian Perangkat Lunak
+description: Elicitasi kebutuhan, user story, kriteria penerimaan, pengujian, dan UAT.
+---
+
+## Ringkasan
+
+Rekayasa kebutuhan adalah proses memahami dan merumuskan apa yang benar-benar dibutuhkan sistem sebelum sistem dibangun. Pengujian perangkat lunak adalah proses memverifikasi bahwa perangkat lunak memenuhi kebutuhan tersebut dan menemukan cacat sebelum pengguna merasakannya.
+
+Kesalahan kebutuhan lebih mahal daripada kesalahan kode. Fitur yang dibangun sempurna tetapi tidak dibutuhkan pengguna tetap gagal; oleh karena itu kebutuhan perlu digali, ditulis jelas, divalidasi, dan diuji.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan membangun rumah untuk sebuah keluarga. Arsitek harus mewawancarai penghuni: berapa
+  kamar, butuh ruang kerja atau tidak, bagaimana arah matahari. Gambar denah adalah kebutuhan yang
+  disepakati; pemeriksaan bangunan sebelum serah terima adalah pengujian. Jika arsitek hanya
+  mendengar "rumah yang bagus", hasilnya bisa bagus di mata arsitek tetapi tidak cocok bagi
+  keluarga.
+</Callout>
+
+## Pembahasan
+
+### Jenis Kebutuhan
+
+<Tabs items={['Fungsional', 'Non-Fungsional', 'Bisnis dan Pengguna']}>
+<Tab value="Fungsional">
+
+Layanan atau perilaku yang harus dilakukan sistem, misalnya "sistem menghitung sisa cuti secara otomatis".
+
+</Tab>
+<Tab value="Non-Fungsional">
+
+Atribut kualitas sistem, seperti kinerja, keamanan, ketersediaan, kegunaan, dan portabilitas. Contohnya "halaman daftar cuti tampil dalam dua detik untuk 100 pengguna bersamaan".
+
+</Tab>
+<Tab value="Bisnis dan Pengguna">
+
+Tujuan organisasi dan tugas pengguna yang harus didukung. Kebutuhan ini menjelaskan **mengapa** sistem dibutuhkan.
+
+</Tab>
+</Tabs>
+
+### Menggali dan Menulis Kebutuhan
+
+Teknik penggalian kebutuhan (elicitation) mencakup wawancara, kuesioner, observasi, lokakarya, analisis dokumen, dan studi proses yang ada. Kebutuhan dapat ditulis sebagai daftar kebutuhan, use case, atau user story dengan format "Sebagai ... saya ingin ... agar ...". Setiap user story dilengkapi kriteria penerimaan yang dapat diuji, misalnya "sisa cuti tampil di halaman utama", "pengajuan tersimpan setelah tombol kirim ditekan", dan "atasan menerima pemberitahuan".
+
+Validasi kebutuhan dilakukan bersama pemangku kepentingan untuk memastikan kelengkapan, konsistensi, tidak ambigu, dapat diuji, dan tidak bertentangan. Perubahan kebutuhan dicatat dan dikelola melalui kendali perubahan agar lingkup tetap terkendali.
+
+### Tingkat Pengujian
+
+| Tingkat                                            | Fokus                                          | Contoh                                        |
+| -------------------------------------------------- | ---------------------------------------------- | --------------------------------------------- |
+| Unit test                                          | Komponen terkecil secara terisolasi            | Fungsi perhitungan sisa cuti                  |
+| Integration test                                   | Interaksi antar komponen atau layanan          | Aplikasi absensi mengirim data ke penggajian  |
+| System test                                        | Sistem menyeluruh terhadap kebutuhan           | Alur pengajuan cuti dari awal sampai akhir    |
+| Acceptance test atau UAT (User Acceptance Testing) | Verifikasi pengguna terhadap kebutuhan bisnis  | Petugas kepegawaian mencoba proses cuti nyata |
+| Regression test                                    | Memastikan perubahan tidak merusak fungsi lama | Menjalankan ulang pengujian setelah pembaruan |
+
+Teknik pengujian meliputi black-box (menguji perilaku tanpa melihat kode) dan white-box (menguji struktur serta jalur kode). Pengujian beban dan keamanan ditambahkan sesuai risiko sistem.
+
+<Steps>
+<Step>
+
+**Siapkan Skenario Uji**
+
+Turunkan kasus uji dari kriteria penerimaan dan kebutuhan, termasuk kasus batas dan data tidak valid.
+
+</Step>
+<Step>
+
+**Jalankan Pengujian Bertingkat**
+
+Mulai dari unit, integrasi, sistem, hingga UAT sesuai kesiapan.
+
+</Step>
+<Step>
+
+**Catat dan Perbaiki Cacat**
+
+Catat setiap cacat, tingkat keparahannya, langkah reproduksi, lalu perbaiki dan uji ulang.
+
+</Step>
+<Step>
+
+**Verifikasi Regresi dan Serah Terima**
+
+Jalankan pengujian regresi sebelum rilis dan pastikan pengguna menyetujui hasil UAT.
+
+</Step>
+</Steps>
+
+## Poin Kunci
+
+- Kebutuhan fungsional, non-fungsional, bisnis, dan pengguna harus dibedakan.
+- User story yang baik memiliki kriteria penerimaan yang dapat diuji.
+- Kebutuhan divalidasi bersama pemangku kepentingan dan dikendalikan perubahannya.
+- Pengujian berlapis dari unit hingga UAT menurunkan risiko cacat di produksi.
+- Pengujian regresi melindungi fungsi yang sudah berjalan.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  User story bukan kebutuhan yang selesai hanya karena kodenya jadi. Story dianggap selesai bila
+  kriteria penerimaan terpenuhi dan hasilnya sudah diuji.
+</Callout>
+
+## Contoh Nyata
+
+Kebutuhan "pengguna dapat mengajukan cuti" ditulis sebagai user story beserta kriteria: saldo cuti tampil, pengajuan tersimpan, dan atasan menerima pemberitahuan. Developer menulis unit test untuk perhitungan saldo, tester menjalankan system test alur pengajuan, dan pengguna melakukan UAT sebelum rilis. Pada UAT, petugas menemukan pesan kesalahan yang kurang jelas; pesan diperbaiki sebelum go-live.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu UAT?">
+    **UAT (User Acceptance Testing)** adalah pengujian yang dilakukan pengguna atau perwakilan
+    bisnis untuk memastikan sistem memenuhi kebutuhan nyata sebelum diterima.
+  </Accordion>
+  <Accordion title="Apa Itu User Story?">
+    **User story** adalah deskripsi kebutuhan dari sudut pandang pengguna, biasanya ditulis singkat
+    dengan peran, keinginan, dan tujuan.
+  </Accordion>
+  <Accordion title="Apa Bedanya Black-Box dan White-Box Testing?">
+    **Black-box testing** menguji perilaku masukan dan keluaran tanpa melihat kode. **White-box
+    testing** memeriksa struktur dan jalur logika di dalam kode.
+  </Accordion>
+  <Accordion title="Apa Itu Regression Test?">
+    **Regression test** adalah pengujian ulang untuk memastikan perubahan atau perbaikan baru tidak
+    merusak fungsi yang sebelumnya sudah berjalan.
+  </Accordion>
+</Accordions>

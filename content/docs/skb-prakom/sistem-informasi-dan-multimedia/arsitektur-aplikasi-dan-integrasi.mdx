@@ -1,0 +1,131 @@
+---
+title: Arsitektur Aplikasi dan Integrasi
+description: Lapisan aplikasi, monolith, microservices, API, dan pola integrasi.
+---
+
+## Ringkasan
+
+Arsitektur aplikasi adalah cara aplikasi disusun dari komponen-komponen dan bagaimana komponen itu berinteraksi dengan pengguna, data, serta aplikasi lain. Rancangan yang baik memisahkan tanggung jawab, memudahkan perubahan, dan mendukung integrasi.
+
+Arsitektur bukan soal memilih teknologi paling populer. Pilihan harus cocok dengan ukuran tim, kebutuhan skala, risiko, dan kemampuan operasi organisasi. Arsitektur yang terlalu sederhana bisa menghambat pertumbuhan; arsitektur yang terlalu rumit bisa memperlambat pengiriman.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan sebuah restoran. Ada area pelayan yang menerima pesanan (presentation layer), dapur yang
+  mengolah pesanan sesuai resep (business logic), gudang bahan (data access), dan bagian pengiriman
+  yang menghubungkan restoran dengan pemasok (integration layer). Jika semua fungsi dicampur dalam
+  satu ruang tanpa pembagian, satu masalah kecil bisa membuat seluruh restoran kacau.
+</Callout>
+
+## Pembahasan
+
+### Lapisan Aplikasi
+
+Arsitektur berlapis umumnya memisahkan:
+
+- **Presentation layer**: antarmuka pengguna, tampilan, dan validasi masukan dasar.
+- **Business logic layer**: aturan dan proses bisnis.
+- **Data access layer**: akses ke basis data atau layanan eksternal.
+- **Integration layer**: komunikasi dengan sistem lain melalui API atau pesan.
+
+Pemisahan lapisan mengurangi ketergantungan dan memudahkan pengujian tiap bagian.
+
+### Monolith dan Microservices
+
+<Tabs items={['Monolith', 'Modular Monolith', 'Microservices']}>
+<Tab value="Monolith">
+
+Seluruh fitur berada dalam satu basis kode dan satu penerapan (deployment). Sederhana untuk tim kecil dan pengembangan awal. Kekurangannya, perubahan kecil dapat memengaruhi seluruh aplikasi dan skala terbatas pada satu kesatuan.
+
+</Tab>
+<Tab value="Modular Monolith">
+
+Tetap satu aplikasi, tetapi modul di dalamnya dipisahkan dengan batas tanggung jawab yang jelas. Kompromi populer untuk memulai perjalanan menuju layanan terpisah bila dibutuhkan.
+
+</Tab>
+<Tab value="Microservices">
+
+Aplikasi dipecah menjadi layanan kecil yang memiliki model data dan penerapan sendiri. Mendukung skala dan otonomi tim, tetapi menambah kompleksitas operasi, observabilitas, dan konsistensi data.
+
+</Tab>
+</Tabs>
+
+### API dan Gaya Integrasi
+
+API (Application Programming Interface) mendefinisikan cara sistem lain berkomunikasi dengan aplikasi. Gaya yang umum meliputi REST (gaya berbasis sumber daya dan HTTP), SOAP (protokol pesan terstruktur), GraphQL (kueri fleksibel pada satu endpoint), dan gRPC (pemanggilan prosedur jarak jauh berkinerja tinggi). Kontrak API perlu terdokumentasi, memiliki versi, dan diuji. Autentikasi, otorisasi, pembatasan laju (rate limiting), serta validasi masukan melindungi API.
+
+### Pola Integrasi
+
+Pola yang umum dipakai meliputi adapter untuk menyesuaikan antarmuka, facade untuk menyederhanakan akses, message queue untuk komunikasi asinkron, dan saga untuk mengoordinasikan transaksi lintas layanan. Pilihan disesuaikan dengan kebutuhan konsistensi, latensi, dan keandalan.
+
+<Steps>
+<Step>
+
+**Tentukan Batas Tanggung Jawab**
+
+Bagi aplikasi berdasarkan kemampuan bisnis, bukan sekadar lapisan teknis.
+
+</Step>
+<Step>
+
+**Tetapkan Kontrak Antarbagian**
+
+Sepakati format data, API, dan aturan kesalahan agar tiap komponen dapat dikembangkan terpisah.
+
+</Step>
+<Step>
+
+**Pilih Gaya Komunikasi**
+
+Tentukan bagian yang perlu sinkron dan bagian yang cukup asinkron melalui pesan.
+
+</Step>
+<Step>
+
+**Siapkan Observabilitas dan Pengujian**
+
+Pastikan setiap komponen dapat dipantau, dicatat, dan diuji, termasuk kegagalan integrasi.
+
+</Step>
+</Steps>
+
+## Poin Kunci
+
+- Lapisan aplikasi memisahkan tampilan, logika bisnis, akses data, dan integrasi.
+- Monolith, modular monolith, dan microservices memiliki kompromi berbeda.
+- API memerlukan kontrak, dokumentasi, autentikasi, dan pembatasan akses.
+- Pola integrasi dipilih berdasarkan kebutuhan bisnis dan operasional.
+- Arsitektur yang baik mengikuti ukuran tim dan kemampuan operasi.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  Microservices bukan tujuan akhir atau ukuran kematangan. Memecah aplikasi menjadi banyak layanan
+  tanpa kesiapan operasi justru menambah masalah: pemantauan rumit, kegagalan berantai, dan
+  pengujian sulit.
+</Callout>
+
+## Contoh Nyata
+
+Aplikasi absensi dimulai sebagai monolith modular. Ketika fitur penggajian tumbuh besar, modul absensi dipecah menjadi layanan yang mengirim data ke layanan penggajian melalui antrean pesan, sementara API gateway mengatur akses dari aplikasi pegawai. Kontrak data dan pencatatan kesalahan disepakati agar kedua tim dapat bekerja mandiri.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu API, REST, dan SOAP?">
+    **API (Application Programming Interface)** adalah kontrak komunikasi antar-aplikasi. **REST**
+    adalah gaya API berbasis sumber daya dan HTTP. **SOAP** adalah protokol layanan berbasis pesan
+    terstruktur.
+  </Accordion>
+  <Accordion title="Apa Itu Microservices?">
+    **Microservices** adalah pendekatan arsitektur yang memecah aplikasi menjadi layanan kecil
+    mandiri dengan data dan penerapan sendiri.
+  </Accordion>
+  <Accordion title="Apa Itu Saga Pattern?">
+    **Saga** adalah pola koordinasi rangkaian transaksi lintas layanan. Jika satu langkah gagal,
+    langkah kompensasi dijalankan agar data tetap konsisten.
+  </Accordion>
+  <Accordion title="Apa Itu Observabilitas?">
+    **Observabilitas** adalah kemampuan memahami keadaan sistem dari keluaran metrik, log, dan jejak
+    permintaan (trace).
+  </Accordion>
+</Accordions>

@@ -1,0 +1,126 @@
+---
+title: Operasi, Pemantauan, dan Otomasi Infrastruktur
+description: Monitoring, kapasitas, patching, konfigurasi, IaC, dan CMDB.
+---
+
+## Ringkasan
+
+Operasi infrastruktur adalah kegiatan menjaga layanan teknologi informasi (TI) tetap berjalan stabil, aman, dan efisien. Pemantauan memberi visibilitas atas kesehatan sistem, sedangkan otomasi mengurangi pekerjaan berulang dan kesalahan konfigurasi manual.
+
+Operasi yang baik bersifat proaktif: masalah ditemukan dari tren dan peringatan sebelum pengguna merasakan gangguan. Operasi yang hanya reaktif cenderung selalu kebakaran mendadak dan kehabisan waktu untuk perbaikan.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan ruang kendali pabrik. Layar-layar menunjukkan suhu mesin, tekanan, dan kapasitas bahan;
+  indikator berubah kuning sebelum merah. Petugas menjalankan perawatan terjadwal dan mencatat
+  daftar mesin serta sambungannya. Semuanya mirip pemantauan dan operasi infrastruktur TI, ditambah
+  otomasi agar pengaturan mesin tidak diulang manual setiap kali.
+</Callout>
+
+## Pembahasan
+
+### Pemantauan yang Bermakna
+
+Pemantauan mencakup metrik infrastruktur seperti penggunaan CPU (Central Processing Unit), memori, disk, dan jaringan, ketersediaan layanan, log aplikasi, serta pengalaman pengguna. Sistem pemantauan memberi peringatan saat metrik melampaui ambang. Prinsip penting: setiap peringatan harus dapat ditindaklanjuti dan memiliki pemilik.
+
+<Tabs items={['Metrik', 'Log', 'Peringatan']}>
+<Tab value="Metrik">
+
+Angka terukur yang dikumpulkan secara berkala, misalnya kapasitas disk terpakai 70%, waktu tanggap layanan 200 ms, dan tingkat kegagalan permintaan.
+
+</Tab>
+<Tab value="Log">
+
+Catatan peristiwa dari aplikasi, sistem operasi, dan perangkat jaringan yang dipakai untuk menelusuri apa yang terjadi saat masalah muncul.
+
+</Tab>
+<Tab value="Peringatan">
+
+Pemberitahuan ketika metrik melampaui ambang. Peringatan yang terlalu banyak tanpa tindakan menimbulkan kelelahan peringatan (alert fatigue), sehingga peringatan penting justru terabaikan.
+
+</Tab>
+</Tabs>
+
+### Manajemen Kapasitas dan Ketersediaan
+
+Manajemen kapasitas meramalkan kebutuhan sumber daya dari tren historis dan rencana bisnis. Tujuannya memastikan kapasitas cukup pada saat dibutuhkan tanpa kelebihan pengadaan. Manajemen ketersediaan menganalisis gangguan, penyebabnya, dan tindakan untuk memenuhi target ketersediaan.
+
+### Pembaruan, Backup, dan Pemeliharaan
+
+Patching adalah penerapan pembaruan untuk menutup kerentanan keamanan dan memperbaiki bug. Sebelum diterapkan ke produksi, patch diuji di lingkungan pengujian dan diterapkan bertahap bila memungkinkan. Backup mengikuti aturan retensi, disimpan terpisah dari sistem produksi, dan diuji pemulihannya. Perubahan besar dilakukan pada jendela pemeliharaan dengan izin dan rencana pemulihan.
+
+### Otomasi dan Dokumentasi Konfigurasi
+
+- **Infrastructure as Code (IaC)**: konfigurasi infrastruktur ditulis dalam berkas kode yang dapat diperiksa, diuji, dan diterapkan berulang.
+- **Manajemen konfigurasi**: memastikan sistem berada pada keadaan yang diinginkan dan mendeteksi penyimpangan.
+- **CMDB (Configuration Management Database)**: basis data item konfigurasi yang mencatat layanan, server, aplikasi, dan hubungannya.
+
+<Steps>
+<Step>
+
+**Definisikan Keadaan yang Diinginkan**
+
+Tulis konfigurasi server, jaringan, dan layanan dalam kode atau templat yang dapat diperiksa.
+
+</Step>
+<Step>
+
+**Uji Perubahan**
+
+Terapkan konfigurasi di lingkungan pengujian dan jalankan pemeriksaan otomatis sebelum ke produksi.
+
+</Step>
+<Step>
+
+**Terapkan dan Catat**
+
+Jalankan penerapan terkendali, catat item konfigurasi dan hubungannya di CMDB.
+
+</Step>
+<Step>
+
+**Pantau Penyimpangan**
+
+Bandingkan keadaan aktual dengan yang diinginkan, deteksi perubahan tak terkendali, lalu perbaiki.
+
+</Step>
+</Steps>
+
+## Poin Kunci
+
+- Pemantauan harus memberi peringatan yang dapat ditindaklanjuti dan memiliki pemilik.
+- Manajemen kapasitas dan ketersediaan berbasis tren serta target layanan.
+- Patching dan backup perlu diuji, bukan hanya dijadwalkan.
+- IaC dan CMDB meningkatkan konsistensi serta keterlacakan konfigurasi.
+- Operasi yang baik menemukan masalah sebelum pengguna mengeluhkannya.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  Membuat backup belum tentu memiliki backup yang bisa dipakai. Keberhasilan penyalinan tidak
+  membuktikan bahwa data dapat dipulihkan; pemulihan harus diuji.
+</Callout>
+
+## Contoh Nyata
+
+Tim ingin memastikan konfigurasi server web selalu sama di lingkungan produksi dan cadangan. Konfigurasi ditulis sebagai berkas IaC dalam repositori, diperiksa saat code review, lalu diterapkan otomatis. CMDB mencatat hubungan server web dengan basis data dan layanan yang bergantung padanya sehingga analisis dampak perubahan lebih mudah.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu IaC?">
+    **IaC (Infrastructure as Code)** adalah praktik mengelola dan menyediakan infrastruktur melalui
+    berkas konfigurasi yang dapat diverifikasi dan diterapkan berulang.
+  </Accordion>
+  <Accordion title="Apa Itu CMDB?">
+    **CMDB (Configuration Management Database)** adalah basis data yang mencatat item konfigurasi
+    infrastruktur, layanan, dan hubungan ketergantungannya.
+  </Accordion>
+  <Accordion title="Apa Itu Patching?">
+    **Patching** adalah penerapan pembaruan perangkat lunak untuk memperbaiki cacat dan menutup
+    kerentanan keamanan.
+  </Accordion>
+  <Accordion title="Apa Itu Alert Fatigue?">
+    **Alert fatigue** adalah kondisi ketika terlalu banyak peringatan membuat tim tidak lagi peka
+    dan melewatkan peringatan yang benar-benar penting.
+  </Accordion>
+</Accordions>

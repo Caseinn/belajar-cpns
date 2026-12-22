@@ -1,0 +1,131 @@
+---
+title: Manajemen Risiko Keamanan Informasi
+description: Triad CIA, ISO/IEC 27005, ISO/IEC 27001, dan pemodelan ancaman.
+---
+
+## Ringkasan
+
+Manajemen risiko keamanan informasi mengelola risiko terhadap kerahasiaan, keutuhan, dan ketersediaan informasi. Risiko ini ditangani melalui kombinasi kebijakan, proses, teknologi, dan kesadaran manusia, bukan hanya perangkat keamanan.
+
+Keamanan informasi sering disamakan dengan proteksi data. Padahal lingkupnya lebih luas: informasi juga harus utuh dan tersedia ketika dibutuhkan, termasuk informasi dalam bentuk percakapan, dokumen kertas, maupun data digital.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan sebuah brankas penting. Kerahasiaan berarti hanya orang berwenang yang dapat membukanya.
+  Keutuhan berarti isi brankas tidak berubah tanpa izin. Ketersediaan berarti orang berwenang tetap
+  bisa membukanya saat dibutuhkan. Keamanan informasi menjaga ketiga hal itu sekaligus.
+</Callout>
+
+## Pembahasan
+
+### Triad CIA
+
+<Tabs items={['Confidentiality', 'Integrity', 'Availability']}>
+<Tab value="Confidentiality">
+
+**Kerahasiaan** berarti informasi hanya dapat diakses oleh pihak yang berwenang. Contoh pelanggarannya adalah kebocoran daftar pegawai ke pihak luar.
+
+</Tab>
+<Tab value="Integrity">
+
+**Keutuhan** berarti informasi akurat, lengkap, dan tidak diubah tanpa izin. Contoh pelanggarannya adalah nilai rapor diubah tanpa jejak.
+
+</Tab>
+<Tab value="Availability">
+
+**Ketersediaan** berarti informasi dan layanan tersedia saat dibutuhkan. Contoh pelanggarannya adalah serangan yang membuat layanan berhenti beroperasi.
+
+</Tab>
+</Tabs>
+
+Beberapa kerangka menambahkan unsur seperti autentisitas (identitas terverifikasi), akuntabilitas (tindakan dapat ditelusuri), dan non-repudiasi (pihak tidak dapat menyangkal tindakannya).
+
+### ISO/IEC 27005 dan ISO/IEC 27001
+
+ISO/IEC 27005 memberikan panduan manajemen risiko keamanan informasi, termasuk identifikasi aset, ancaman, kerentanan, dan penilaian risiko. ISO/IEC 27001 menetapkan persyaratan sistem manajemen keamanan informasi atau information security management system (ISMS).
+
+<Steps>
+<Step>
+
+**Tetapkan Konteks dan Ruang Lingkup**
+
+Tentukan informasi dan proses yang dilindungi serta pihak yang berkepentingan.
+
+</Step>
+<Step>
+
+**Lakukan Penilaian Risiko**
+
+Identifikasi aset, ancaman, kerentanan, dampak, dan kemungkinan, lalu tentukan tingkat risiko.
+
+</Step>
+<Step>
+
+**Pilih dan Terapkan Kontrol**
+
+Pilih kontrol yang sesuai, catat dalam pernyataan penerapan kontrol, dan terapkan.
+
+</Step>
+<Step>
+
+**Audit, Tinjau, dan Perbaiki**
+
+Lakukan audit internal, tinjauan manajemen, dan perbaikan berkelanjutan agar ISMS tetap efektif.
+
+</Step>
+</Steps>
+
+Lampiran kontrol ISO/IEC 27001 mencakup area seperti kebijakan keamanan, organisasi, sumber daya manusia, aset, kontrol akses, kriptografi, keamanan operasi, keamanan komunikasi, pengembangan sistem, hubungan pemasok, manajemen insiden, kontinuitas, dan kepatuhan.
+
+### Pemodelan Ancaman
+
+Threat modeling adalah cara sistematis mengidentifikasi aset, batas kepercayaan, aktor ancaman, dan jalur serangan sejak tahap desain. Pendekatan STRIDE mengelompokkan ancaman menjadi spoofing (pemalsuan identitas), tampering (perubahan data), repudiation (penyangkalan tindakan), information disclosure (pengungkapan informasi), denial of service (penghentian layanan), dan elevation of privilege (peningkatan hak akses).
+
+### Kesadaran dan Budaya
+
+Sebagian besar insiden melibatkan faktor manusia seperti phishing atau kata sandi lemah. Pelatihan berkala, simulasi, dan pelaporan insiden yang aman membantu mengubah perilaku. Prinsip defense in depth dan least privilege membatasi kerusakan akibat kelalaian atau serangan.
+
+## Poin Kunci
+
+- Keamanan informasi menjaga kerahasiaan, keutuhan, dan ketersediaan informasi.
+- ISO/IEC 27005 memberi panduan penilaian risiko keamanan informasi.
+- ISO/IEC 27001 mengatur sistem manajemen keamanan informasi (ISMS).
+- Pemodelan ancaman dan kesadaran pengguna melengkapi kontrol teknis.
+- Keamanan informasi perlu ditinjau berkala, bukan sekali pasang.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  Sertifikasi ISO/IEC 27001 bukan jaminan tidak akan pernah terjadi insiden. Sertifikasi menunjukkan
+  sistem manajemen keamanan berjalan dan diperbaiki berkelanjutan, bukan bahwa serangan mustahil
+  terjadi.
+</Callout>
+
+## Contoh Nyata
+
+Sebuah instansi memetakan layanan perizinan dan menemukan aset kritis berupa basis data pemohon. Tim membuat pemodelan ancaman, menetapkan kontrol akses berbasis peran, enkripsi, pencatatan audit, serta uji pemulihan backup. Hasil penilaian risiko menjadi dasar prioritas perbaikan pada tahun berikutnya.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu CIA?">
+    **CIA** dalam keamanan informasi adalah Confidentiality (kerahasiaan), Integrity (keutuhan), dan
+    Availability (ketersediaan).
+  </Accordion>
+  <Accordion title="Apa Itu ISMS?">
+    **ISMS (Information Security Management System)** adalah sistem manajemen keamanan informasi
+    yang mencakup kebijakan, proses, peran, penilaian risiko, serta perbaikan berkelanjutan.
+  </Accordion>
+  <Accordion title="Apa Itu ISO/IEC 27005 dan 27001?">
+    **ISO/IEC 27005** memberi panduan manajemen risiko keamanan informasi. **ISO/IEC 27001**
+    menetapkan persyaratan sistem manajemen keamanan informasi.
+  </Accordion>
+  <Accordion title="Apa Itu Phishing?">
+    **Phishing** adalah penipuan yang menyamar sebagai pihak terpercaya untuk memancing korban
+    memberikan kata sandi atau data sensitif.
+  </Accordion>
+</Accordions>
+
+## Referensi
+
+- ISO/IEC 27001, Information security management systems — Requirements.
+- ISO/IEC 27005, Information security, cybersecurity and privacy protection — Guidance on managing information security risks.

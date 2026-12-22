@@ -1,0 +1,122 @@
+---
+title: Integrasi dan Interoperabilitas
+description: SOA, ESB, API, microservices, event-driven architecture, dan lapisan interoperabilitas.
+---
+
+## Ringkasan
+
+Integrasi adalah upaya menyatukan aplikasi dan data agar bisa saling bertukar informasi. Interoperabilitas adalah kemampuan sistem yang berbeda untuk saling memahami dan bekerja sama. Keduanya terdengar mirip, tetapi integrasi lebih menekankan cara menghubungkan sistem, sedangkan interoperabilitas menekankan kesepakatan agar data dan makna tetap dipahami sama oleh semua sistem.
+
+Tanpa integrasi, pegawai harus mengetik data yang sama ke beberapa aplikasi, laporan mudah berbeda, dan layanan lintas unit menjadi lambat. Integrasi yang baik membuat data cukup dimasukkan sekali lalu dipakai di tempat yang tepat.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan colokan listrik di negara yang berbeda. Setiap alat bisa saja berfungsi, tetapi tanpa
+  adaptor yang sesuai ia tidak bisa tersambung. Integrasi adalah adaptor dan kabelnya;
+  interoperabilitas adalah kesepakatan tentang bentuk colokan serta tegangan agar semua alat
+  benar-benar bisa bekerja sama.
+</Callout>
+
+## Pembahasan
+
+### Pola Integrasi yang Umum
+
+Ada beberapa cara menghubungkan sistem. Pilihan bergantung pada jumlah sistem, kebutuhan kecepatan, dan kematangan tim.
+
+<Tabs items={['Point-to-Point', 'ESB', 'API Gateway', 'Antrean Pesan']}>
+<Tab value="Point-to-Point">
+
+Sistem A terhubung langsung ke sistem B. Sederhana jika jumlah sistem sedikit, tetapi jika jumlahnya banyak koneksi menjadi berantakan dan sulit dirawat karena setiap pasangan punya format sendiri.
+
+</Tab>
+<Tab value="ESB">
+
+**Enterprise Service Bus (ESB)** adalah lapisan perantara yang mengatur routing, transformasi format, dan pemantauan pesan. Banyak sistem cukup terhubung ke ESB, bukan ke setiap sistem lain.
+
+</Tab>
+<Tab value="API Gateway">
+
+**API Gateway** menjadi pintu masuk terkendali untuk antarmuka pemrograman aplikasi (API). Ia mengatur autentikasi, kuota pemakaian, pembatasan laju, dan pencatatan akses.
+
+</Tab>
+<Tab value="Antrean Pesan">
+
+Sistem pengirim menaruh pesan ke antrean atau topik, lalu sistem penerima memprosesnya saat siap. Cocok untuk komunikasi asinkron agar pengirim tidak perlu menunggu penerima selesai.
+
+</Tab>
+</Tabs>
+
+### SOA dan Microservices
+
+Service-Oriented Architecture (SOA) adalah pendekatan yang menekankan layanan dengan kontrak jelas dan dapat dipakai ulang. Microservices membawa gagasan itu ke skala aplikasi: aplikasi dipecah menjadi layanan kecil yang memiliki perubahan dan penerapan mandiri. Keduanya bukan tujuan akhir; pilihan bergantung pada kompleksitas organisasi dan kebutuhan skalabilitas.
+
+### Komunikasi Sinkron dan Asinkron
+
+- **Sinkron**: pengirim menunggu jawaban saat itu juga, misalnya permintaan REST atau SOAP.
+- **Asinkron**: pengirim mengirim pesan lalu melanjutkan pekerjaan, misalnya melalui antrean pesan atau pola publish-subscribe.
+- **Ketahanan**: gunakan timeout, percobaan ulang dengan jeda bertahap, idempotensi agar pesan ganda tidak menggandakan data, dan circuit breaker agar kegagalan tidak menjalar.
+
+### Tiga Lapisan Interoperabilitas
+
+<Steps>
+<Step>
+
+**Interoperabilitas Teknis**
+
+Berkaitan dengan jaringan, protokol, dan format data. Misalnya apakah sistem memakai REST (Representational State Transfer) dengan JSON (JavaScript Object Notation) atau SOAP (Simple Object Access Protocol) dengan XML (Extensible Markup Language).
+
+</Step>
+<Step>
+
+**Interoperabilitas Semantik**
+
+Berkaitan dengan makna data. Pastikan istilah seperti nomor pegawai, satuan kerja, dan tanggal berlaku punya definisi yang sama di semua sistem.
+
+</Step>
+<Step>
+
+**Interoperabilitas Organisasi**
+
+Berkaitan dengan kesepakatan peran, kebijakan, dan tata kelola lintas unit atau instansi. Tanpa kesepakatan ini, integrasi teknis bisa terhenti oleh perselisihan kewenangan.
+
+</Step>
+</Steps>
+
+## Poin Kunci
+
+- Integrasi mengurangi input ganda dan menjaga konsistensi data.
+- Point-to-point, ESB, API gateway, dan antrean pesan adalah pilihan pola, bukan kewajiban.
+- Interoperabilitas mencakup lapisan teknis, semantik, dan organisasi.
+- Kontrak API, keamanan, dan mekanisme ketahanan harus dirancang sejak awal.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  REST, SOAP, dan JSON bukan hal yang sama. REST dan SOAP adalah gaya arsitektur atau protokol
+  layanan, sedangkan JSON dan XML adalah format data. Satu sistem bisa memakai REST dengan JSON,
+  atau SOAP dengan XML.
+</Callout>
+
+## Contoh Nyata
+
+Aplikasi absensi mengirim data kehadiran ke sistem penggajian melalui antrean pesan. Jika sistem penggajian sedang tidak tersedia, pesan tetap tersimpan dan diproses ulang saat sistem siap. Kunci idempoten mencegah data kehadiran tercatat dua kali. Tim juga menyepakati definisi "hari kerja" dan format tanggal agar laporan kedua sistem cocok.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu API, REST, SOAP, dan JSON?">
+    **API (Application Programming Interface)** adalah kontrak agar dua aplikasi bisa saling
+    memanggil. **REST** adalah gaya komunikasi berbasis sumber daya dan HTTP. **SOAP** adalah
+    protokol layanan berbasis pesan terstruktur. **JSON (JavaScript Object Notation)** adalah format
+    teks ringan untuk pertukaran data, sedangkan **XML (Extensible Markup Language)** adalah format
+    teks bertanda yang lebih terstruktur.
+  </Accordion>
+  <Accordion title="Apa Bedanya ESB dan API Gateway?">
+    **ESB** biasanya menangani integrasi antarsistem internal dengan transformasi pesan dan routing
+    yang kaya. **API Gateway** lebih berfokus pada pintu masuk API untuk banyak pemakai dengan
+    autentikasi, kuota, dan pemantauan.
+  </Accordion>
+  <Accordion title="Apa Itu Idempotensi?">
+    **Idempotensi** berarti permintaan yang sama boleh dikirim berulang tanpa mengubah hasil menjadi
+    ganda. Ini seperti tombol lift: ditekan dua kali tetap memanggil lift yang sama, bukan dua lift.
+  </Accordion>
+</Accordions>

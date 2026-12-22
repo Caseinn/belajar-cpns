@@ -1,0 +1,120 @@
+---
+title: Kontinuitas Bisnis dan Pemulihan Bencana
+description: Analisis dampak bisnis, RTO dan RPO, rencana kontinuitas, dan uji pemulihan.
+---
+
+## Ringkasan
+
+Manajemen kontinuitas bisnis memastikan organisasi dapat terus menjalankan fungsi penting saat gangguan besar terjadi. Pemulihan bencana teknologi informasi (TI) berfokus pada pemulihan infrastruktur, aplikasi, dan data yang mendukung fungsi tersebut. Keduanya merupakan bagian dari perlakuan risiko.
+
+Kontinuitas bisnis lebih luas daripada pemulihan server. Ia mencakup orang, prosedur darurat, komunikasi, tempat kerja alternatif, dan prioritas layanan yang harus diselamatkan lebih dahulu.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan sebuah rumah sakit saat listrik padam total. Genset menyalakan ruang operasi dan ruang
+  intensif lebih dulu, bukan ruang tunggu atau kantor administrasi. Petugas mengikuti prosedur
+  darurat, dan pasien dipindahkan bila perlu. Rencana kontinuitas menentukan siapa yang diselamatkan
+  lebih dahulu dan dengan sumber daya apa; rencana pemulihan bencana TI menentukan bagaimana sistem
+  dan data dinyalakan kembali.
+</Callout>
+
+## Pembahasan
+
+### Analisis Dampak Bisnis
+
+Business impact analysis (BIA) adalah langkah mengidentifikasi proses bisnis kritikal, ketergantungan pada TI, dampak gangguan dari waktu ke waktu, dan prioritas pemulihan. BIA menghasilkan kebutuhan kontinuitas seperti target waktu pemulihan.
+
+- **RTO (Recovery Time Objective)**: batas waktu maksimum layanan harus pulih.
+- **RPO (Recovery Point Objective)**: batas kehilangan data yang dapat diterima, diukur dari titik waktu pemulihan terakhir.
+- **MTPD (Maximum Tolerable Period of Disruption)**: waktu maksimum sebelum dampak menjadi tidak dapat diterima.
+
+### Kontinuitas Bisnis versus Pemulihan Bencana
+
+<Tabs items={['Kontinuitas Bisnis', 'Pemulihan Bencana TI']}>
+<Tab value="Kontinuitas Bisnis">
+
+Mencakup seluruh organisasi: proses bisnis, manusia, prosedur darurat, komunikasi, tempat alternatif, dan ketergantungan pemasok. Tujuannya menjaga fungsi kritikal tetap berjalan.
+
+</Tab>
+<Tab value="Pemulihan Bencana TI">
+
+Berfokus pada pemulihan infrastruktur, aplikasi, dan data setelah bencana. Prosedurnya teknis, misalnya failover, pemulihan backup, dan pengaktifan situs cadangan.
+
+</Tab>
+</Tabs>
+
+### Menyusun Strategi Kontinuitas
+
+<Steps>
+<Step>
+
+**Lakukan BIA**
+
+Tentukan proses kritikal, dampak bila berhenti, ketergantungan TI, dan kebutuhan RTO serta RPO.
+
+</Step>
+<Step>
+
+**Pilih Strategi Pemulihan**
+
+Pertimbangkan redundansi, replikasi data, situs cadangan, prosedur manual sementara, dan sumber daya alternatif.
+
+</Step>
+<Step>
+
+**Susun Rencana dan Peran**
+
+Tetapkan prosedur aktivasi, tim krisis, daftar kontak, sumber daya minimum, urutan pemulihan, dan komunikasi.
+
+</Step>
+<Step>
+
+**Uji dan Perbarui**
+
+Jalankan uji meja, uji komponen, atau uji pemulihan penuh. Catat hasilnya, perbaiki kelemahan, dan perbarui rencana.
+
+</Step>
+</Steps>
+
+### Strategi Situs Cadangan
+
+Situs cadangan dapat berupa situs panas yang selalu siap memproses beban kerja, situs hangat yang perangkatnya perlu diaktifkan lebih dulu, atau situs dingin yang infrastrukturnya harus disiapkan dari awal. Pemilihan strategi mempertimbangkan RTO, RPO, biaya, dan risiko. Kontrak pemasok layanan awan juga perlu diperiksa keselarasan SLA (Service Level Agreement) dan kemampuan pemulihannya.
+
+## Poin Kunci
+
+- BIA menentukan proses kritikal dan kebutuhan RTO serta RPO.
+- Kontinuitas bisnis mencakup proses dan manusia; pemulihan bencana berfokus pada TI.
+- Strategi pemulihan harus selaras dengan RTO, RPO, dan biaya.
+- Rencana kontinuitas harus diuji dan diperbarui secara berkala.
+- Ketergantungan pada pemasok ikut menentukan kemampuan pemulihan.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  Backup bukan rencana pemulihan bencana. Backup menyimpan salinan data; rencana pemulihan
+  menentukan siapa melakukan apa, urutan pemulihan, dan bagaimana layanan kembali melayani pengguna.
+</Callout>
+
+## Contoh Nyata
+
+Layanan penggajian harus pulih dalam 8 jam (RTO) dengan kehilangan data maksimal 1 jam (RPO). Tim menetapkan replikasi basis data setiap jam ke lokasi cadangan, prosedur perhitungan manual sementara, dan uji failover tahunan. Hasil uji menunjukkan satu prosedur belum jelas sehingga diperbaiki sebelum uji berikutnya.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu BIA?">
+    **BIA (Business Impact Analysis)** adalah analisis dampak bisnis untuk menentukan proses
+    kritikal, ketergantungan TI, dan kebutuhan pemulihan.
+  </Accordion>
+  <Accordion title="Apa Itu RTO dan RPO?">
+    **RTO (Recovery Time Objective)** adalah batas waktu layanan harus pulih. **RPO (Recovery Point
+    Objective)** adalah batas kehilangan data yang dapat diterima.
+  </Accordion>
+  <Accordion title="Apa Bedanya BCP dan DRP?">
+    **BCP (Business Continuity Plan)** adalah rencana menjaga fungsi bisnis kritikal tetap berjalan.
+    **DRP (Disaster Recovery Plan)** adalah rencana teknis memulihkan TI setelah bencana.
+  </Accordion>
+  <Accordion title="Apa Itu MTPD?">
+    **MTPD (Maximum Tolerable Period of Disruption)** adalah waktu maksimum gangguan sebelum
+    dampaknya tidak lagi dapat diterima oleh organisasi.
+  </Accordion>
+</Accordions>

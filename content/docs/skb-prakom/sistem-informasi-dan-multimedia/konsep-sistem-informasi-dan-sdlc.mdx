@@ -1,0 +1,134 @@
+---
+title: Konsep Sistem Informasi dan SDLC
+description: Komponen sistem informasi, siklus hidup pengembangan, metode waterfall, agile, dan Scrum.
+---
+
+## Ringkasan
+
+Sistem informasi adalah kombinasi manusia, teknologi, data, jaringan, proses, dan prosedur yang mengolah masukan menjadi informasi bernilai. Sistem informasi bukan hanya aplikasi; ia mencakup orang yang memakai dan mengelolanya serta aturan yang membuatnya berjalan konsisten.
+
+Systems Development Life Cycle (SDLC) atau siklus hidup pengembangan sistem adalah kerangka tahapan untuk merencanakan, membangun, menguji, menerapkan, dan memelihara sistem informasi. Memahami SDLC membantu Anda melihat posisi setiap pekerjaan dalam keseluruhan proyek.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan membangun rumah. Ada tahap merencanakan kebutuhan penghuni, merancang denah, menyiapkan
+  bahan, membangun, memeriksa hasil, lalu merawatnya setelah ditempati. SDLC mirip siklus itu untuk
+  sistem informasi. Jika tahap perencanaan dilewati, rumah bisa megah tetapi tidak cocok dengan
+  kebutuhan penghuninya.
+</Callout>
+
+## Pembahasan
+
+### Komponen Sistem Informasi
+
+Sistem informasi umumnya terdiri dari perangkat keras dan perangkat lunak sebagai pendukung teknis, basis data sebagai penyimpanan informasi, jaringan untuk komunikasi dan akses, manusia sebagai pengguna dan pengelola, serta prosedur dan kebijakan yang mengatur cara kerjanya.
+
+### Tahapan SDLC
+
+<Steps>
+<Step>
+
+**Perencanaan dan Studi Kelayakan**
+
+Identifikasi masalah, tujuan, manfaat, serta kelayakan teknis, ekonomi, operasional, dan jadwal.
+
+</Step>
+<Step>
+
+**Analisis Kebutuhan**
+
+Pahami proses bisnis dan kebutuhan pengguna. Hasilnya menjelaskan apa yang harus dilakukan sistem, belum bagaimana membangunnya.
+
+</Step>
+<Step>
+
+**Perancangan**
+
+Rancang arsitektur, basis data, antarmuka, dan prosedur. Hasilnya menjadi panduan bagi pengembangan dan pengujian.
+
+</Step>
+<Step>
+
+**Pengembangan**
+
+Bangun atau konfigurasi solusi sesuai rancangan, dengan pemeriksaan kode dan pengujian selama proses.
+
+</Step>
+<Step>
+
+**Pengujian dan Implementasi**
+
+Verifikasi bahwa sistem memenuhi kebutuhan, migrasikan data, latih pengguna, dan jalankan sistem di produksi.
+
+</Step>
+<Step>
+
+**Pemeliharaan**
+
+Perbaiki cacat, sesuaikan dengan perubahan kebutuhan, dan tingkatkan kapabilitas sistem selama masa pakainya.
+
+</Step>
+</Steps>
+
+### Metode Pengembangan
+
+<Tabs items={['Waterfall', 'Agile', 'Scrum']}>
+<Tab value="Waterfall">
+
+Tahapan berurutan dengan dokumen yang jelas. Cocok bila kebutuhan stabil dan regulasi menuntut dokumentasi ketat. Kelemahannya, perubahan di tengah jalan mahal dilakukan.
+
+</Tab>
+<Tab value="Agile">
+
+Iterasi pendek, umpan balik berkelanjutan, dan penyesuaian prioritas. Cocok bila pengguna tersedia untuk memberi masukan dan kebutuhan cenderung berubah.
+
+</Tab>
+<Tab value="Scrum">
+
+Kerangka agile dengan peran Product Owner, Scrum Master, dan Development Team. Artefaknya product backlog, sprint backlog, dan increment. Acaranya sprint planning, daily scrum, sprint review, dan retrospective.
+
+</Tab>
+</Tabs>
+
+### Memilih Metode
+
+Tidak ada metode yang selalu unggul. Pertimbangkan stabilitas kebutuhan, ketersediaan pengguna untuk umpan balik, ukuran tim, tingkat risiko, dan kebutuhan dokumentasi. Organisasi juga bisa memakai pendekatan hybrid: rencana besar dibuat bertahap, sedangkan rincian per fitur dikembangkan secara iteratif.
+
+## Poin Kunci
+
+- Sistem informasi mencakup manusia, teknologi, data, jaringan, proses, dan prosedur.
+- SDLC memberi urutan tahapan pengembangan dan pemeliharaan sistem.
+- Waterfall cocok untuk kebutuhan stabil; agile cocok untuk perubahan dan umpan balik cepat.
+- Scrum membagi pekerjaan menjadi sprint dan menghasilkan increment yang dapat diperiksa.
+- Tahap perencanaan dan analisis menentukan apakah sistem dibangun untuk masalah yang benar.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  Agile bukan berarti tanpa rencana atau tanpa dokumentasi. Agile tetap merencanakan secara bertahap
+  dan mendokumentasikan secukupnya agar tim dan pengguna sepaham.
+</Callout>
+
+## Contoh Nyata
+
+Aplikasi layanan kampus dikembangkan dengan Scrum. Product Owner memprioritaskan fitur pada product backlog, tim menyelesaikan sprint dua minggu, lalu memamerkan increment pada sprint review kepada pengguna untuk memperoleh masukan sebelum iterasi berikutnya. Keluhan pengguna tentang formulir yang membingungkan menjadi bahan perbaikan sprint berikutnya.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu SDLC?">
+    **SDLC (Systems Development Life Cycle)** adalah kerangka tahapan pengembangan sistem dari
+    perencanaan hingga pemeliharaan.
+  </Accordion>
+  <Accordion title="Apa Itu Scrum dan Sprint?">
+    **Scrum** adalah kerangka kerja agile untuk mengembangkan produk secara iteratif. **Sprint**
+    adalah periode kerja pendek, umumnya dua hingga empat minggu, yang menghasilkan increment.
+  </Accordion>
+  <Accordion title="Apa Bedanya Product Backlog dan Sprint Backlog?">
+    **Product backlog** adalah daftar prioritas seluruh kebutuhan produk. **Sprint backlog** adalah
+    bagian kebutuhan yang dipilih tim untuk dikerjakan pada satu sprint.
+  </Accordion>
+  <Accordion title="Apa Itu Increment?">
+    **Increment** adalah hasil kerja yang sudah selesai dan dapat diperiksa pada akhir sprint,
+    berupa versi produk yang berfungsi sebagian tetapi utuh.
+  </Accordion>
+</Accordions>

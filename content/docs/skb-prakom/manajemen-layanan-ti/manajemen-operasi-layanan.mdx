@@ -1,0 +1,130 @@
+---
+title: Manajemen Operasi Layanan
+description: Insiden, masalah, perubahan, rilis, permintaan layanan, dan peristiwa.
+---
+
+## Ringkasan
+
+Manajemen operasi layanan adalah kegiatan sehari-hari untuk menjaga layanan teknologi informasi (TI) berjalan sesuai target. Di dalamnya ada beberapa praktik inti yang sering diujikan: manajemen insiden, masalah, perubahan, rilis, permintaan layanan, dan peristiwa.
+
+Setiap praktik menjawab pertanyaan berbeda. Insiden bertanya "bagaimana memulihkan layanan secepatnya?", masalah bertanya "mengapa ini terjadi dan bagaimana mencegahnya?", sedangkan perubahan bertanya "bagaimana mengubah sistem dengan risiko terkendali?".
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan ruang gawat darurat di rumah sakit. Pasien yang datang dengan keluhan berat harus segera
+  ditolong (insiden). Setelah keadaan tenang, dokter mencari penyebab penyakitnya agar tidak kambuh
+  (masalah). Jika rumah sakit ingin mengganti prosedur tetap, perubahan itu direncanakan dan
+  disetujui lebih dulu agar tidak membahayakan pasien lain.
+</Callout>
+
+## Pembahasan
+
+### Insiden, Masalah, Perubahan, dan Permintaan Layanan
+
+Empat istilah ini sering tertukar, padahal penanganannya berbeda.
+
+<Tabs items={['Insiden', 'Masalah', 'Perubahan', 'Permintaan Layanan']}>
+<Tab value="Insiden">
+
+Gangguan tak terduga atau penurunan kualitas layanan. Tujuannya memulihkan layanan secepat mungkin dengan dampak minimal. Contoh: surel tidak bisa diakses.
+
+</Tab>
+<Tab value="Masalah">
+
+Penyebab yang belum diketahui dari satu atau lebih insiden. Tujuannya menemukan akar penyebab dan mencegah insiden berulang.
+
+</Tab>
+<Tab value="Perubahan">
+
+Penambahan, pengubahan, atau penghapusan sesuatu yang memengaruhi layanan. Perubahan dikendalikan agar risikonya terukur.
+
+</Tab>
+<Tab value="Permintaan Layanan">
+
+Permintaan rutin pengguna untuk hal yang sudah terdefinisi, seperti akun baru atau reset kata sandi. Ini bukan gangguan.
+
+</Tab>
+</Tabs>
+
+### Alur Penanganan Insiden
+
+<Steps>
+<Step>
+
+**Deteksi dan Pencatatan**
+
+Insiden dikenali dari pemantauan otomatis atau laporan pengguna, lalu dicatat lengkap dengan waktu, layanan terdampak, dan gejala.
+
+</Step>
+<Step>
+
+**Klasifikasi dan Prioritas**
+
+Prioritas ditentukan dari dampak terhadap bisnis dan urgensinya, bukan dari siapa yang melapor. Banyak pengguna terdampak biasanya lebih tinggi prioritasnya.
+
+</Step>
+<Step>
+
+**Diagnosis dan Eskalasi**
+
+Tim menyelidiki penyebab langsung. Jika perlu keahlian tambahan, lakukan eskalasi fungsional; jika perlu keputusan manajemen atau sumber daya, lakukan eskalasi hierarkis.
+
+</Step>
+<Step>
+
+**Pemulihan dan Penutupan**
+
+Layanan dipulihkan, pengguna dikonfirmasi, dan tiket ditutup. Jika penyebabnya belum jelas, buat catatan masalah untuk ditindaklanjuti.
+
+</Step>
+</Steps>
+
+### Jenis Perubahan
+
+| Jenis   | Ciri                                                           | Contoh                         |
+| ------- | -------------------------------------------------------------- | ------------------------------ |
+| Standar | Sudah disetujui dan berulang, prosedurnya tetap                | Menambah akun pengguna baru    |
+| Normal  | Perlu penilaian dan persetujuan sesuai alur                    | Memperbarui versi basis data   |
+| Darurat | Mendesak untuk memulihkan layanan atau mengatasi insiden besar | Menambal celah keamanan kritis |
+
+Perubahan normal melalui penilaian risiko, persetujuan otorisasi, penjadwalan, dan tinjauan setelah diterapkan.
+
+### Rilis, Penerapan, dan Peristiwa
+
+Manajemen rilis menjadwalkan dan mengemas perubahan untuk diterapkan ke lingkungan produksi. Praktik modern memakai pengujian otomatis dan penerapan bertahap, misalnya canary release, yaitu merilis ke sebagian kecil pengguna lebih dulu. Manajemen peristiwa memantau status perubahan layanan secara proaktif, misalnya saat pemeliharaan terjadwal atau kapasitas mulai penuh.
+
+## Poin Kunci
+
+- Insiden dipulihkan cepat; masalah dicari akar penyebabnya agar tidak terulang.
+- Prioritas insiden ditentukan dari dampak dan urgensi.
+- Perubahan dikendalikan sesuai jenisnya untuk mengelola risiko.
+- Permintaan layanan adalah pekerjaan rutin pengguna, bukan gangguan.
+- Peristiwa dipantau untuk mendeteksi masalah sebelum menjadi insiden.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  Memulihkan layanan belum berarti masalah selesai. Memulihkan adalah tujuan manajemen insiden;
+  menemukan penyebab dan mencegah pengulangan adalah tujuan manajemen masalah.
+</Callout>
+
+## Contoh Nyata
+
+Server aplikasi kepegawaian mati dan 300 pengguna gagal masuk. Insiden prioritas tinggi ditangani dengan memulihkan layanan dalam 30 menit. Setelah itu, catatan masalah dibuat untuk menganalisis perubahan basis data yang memicu kegagalan. Perubahan tersebut kemudian didokumentasikan dan dijadwalkan ulang melalui manajemen perubahan.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu Eskalasi Fungsional dan Hierarkis?">
+    **Eskalasi fungsional** meminta keahlian tambahan dari tim atau tingkat dukungan lain.
+    **Eskalasi hierarkis** melibatkan manajemen untuk keputusan, prioritas, atau sumber daya.
+  </Accordion>
+  <Accordion title="Apa Itu Canary Release?">
+    **Canary release** adalah penerapan perubahan ke sebagian kecil pengguna lebih dahulu. Jika
+    berjalan baik, perubahan diteruskan ke lebih banyak pengguna; jika bermasalah, dampaknya
+    terbatas.
+  </Accordion>
+  <Accordion title="Apa Itu Tiket Insiden?">
+    **Tiket insiden** adalah catatan resmi tentang gangguan yang memuat gejala, dampak, prioritas,
+    tindakan, dan status penyelesaiannya.
+  </Accordion>
+</Accordions>

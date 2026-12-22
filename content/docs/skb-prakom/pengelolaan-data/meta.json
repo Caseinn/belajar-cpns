@@ -1,0 +1,11 @@
+{
+  "title": "Pengelolaan Data",
+  "pages": [
+    "konsep-dan-tata-kelola-data",
+    "arsitektur-dan-integrasi-data",
+    "basis-data-dan-perancangan-skema",
+    "kualitas-data",
+    "keamanan-dan-privasi-data",
+    "analitik-dan-business-intelligence"
+  ]
+}

@@ -1,0 +1,122 @@
+---
+title: Basis Data dan Perancangan Skema
+description: Model relasional, normalisasi, SQL, transaksi ACID, indeks, dan basis data NoSQL.
+---
+
+## Ringkasan
+
+Basis data adalah sistem terorganisasi untuk menyimpan, mengelola, dan mengambil data secara aman dan efisien. Perancangan skema adalah keputusan tentang tabel, kolom, kunci, dan hubungan antar data sebelum aplikasi dibangun.
+
+Skema yang buruk membuat data ganda, laporan kacau, dan aplikasi melambat. Skema yang baik membuat aturan bisnis terjaga di tingkat penyimpanan, sehingga kesalahan input lebih sulit terjadi.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan lemari arsip dengan laci berkode. Setiap map punya label, setiap dokumen punya nomor
+  unik, dan dokumen yang saling terkait disimpan dengan rujukan yang jelas. Basis data relasional
+  adalah lemari arsip digital yang sangat cepat; skema adalah aturan penataan lacinya.
+</Callout>
+
+## Pembahasan
+
+### Model Relasional
+
+Model relasional menyimpan data dalam tabel yang terdiri dari baris (record) dan kolom (atribut). Kunci primer mengidentifikasi baris secara unik, sedangkan kunci asing menghubungkan satu tabel ke tabel lain. Integritas entitas mencegah baris tanpa identitas, dan integritas referensial mencegah rujukan ke data yang tidak ada.
+
+### Normalisasi Data
+
+Normalisasi adalah proses merapikan tabel agar redundansi dan anomali berkurang.
+
+<Steps>
+<Step>
+
+**Bentuk Normal Pertama (1NF)**
+
+Pastikan setiap kolom berisi nilai atomik, bukan daftar yang dipisahkan koma dalam satu sel.
+
+</Step>
+<Step>
+
+**Bentuk Normal Kedua (2NF)**
+
+Pastikan atribut non-kunci bergantung penuh pada kunci primer, bukan hanya sebagian.
+
+</Step>
+<Step>
+
+**Bentuk Normal Ketiga (3NF)**
+
+Pastikan tidak ada ketergantungan transitif: atribut non-kunci hanya bergantung pada kunci, bukan pada atribut non-kunci lain.
+
+</Step>
+<Step>
+
+**Denormalisasi Terkendali**
+
+Secara sengaja menggabungkan sebagian data untuk kebutuhan kinerja baca atau pelaporan tertentu, dengan risiko redundansi yang dikelola.
+
+</Step>
+</Steps>
+
+### SQL dan Transaksi ACID
+
+SQL (Structured Query Language) adalah bahasa untuk mengelola basis data relasional. Perintahnya dikelompokkan menjadi DDL (Data Definition Language) untuk membuat atau mengubah struktur, DML (Data Manipulation Language) untuk mengelola isi data, dan DCL (Data Control Language) untuk mengatur izin.
+
+Transaksi database mengikuti sifat ACID: **Atomicity** (semua berhasil atau semua dibatalkan), **Consistency** (data tetap memenuhi aturan), **Isolation** (transaksi berjalan tidak saling mengganggu), dan **Durability** (hasil yang tersimpan tetap aman setelah gangguan).
+
+### Indeks dan Kinerja
+
+Indeks mempercepat pencarian dan pengurutan, seperti indeks di buku. Biayanya adalah tambahan ruang dan waktu tulis. Perencanaan query (query plan) membantu menemukan pemindaian tabel penuh yang seharusnya memakai indeks.
+
+### Basis Data NoSQL
+
+<Tabs items={['Relasional', 'NoSQL']}>
+<Tab value="Relasional">
+
+Cocok untuk data terstruktur dengan hubungan jelas dan kebutuhan konsistensi kuat, misalnya data keuangan, kepegawaian, dan transaksi.
+
+</Tab>
+<Tab value="NoSQL">
+
+NoSQL (Not Only SQL) mencakup beberapa keluarga: dokumen, key-value, kolom lebar, dan graf. Cocok untuk data fleksibel, skala besar, atau hubungan kompleks, tetapi konsistensi dan perancangan akses perlu dipertimbangkan khusus.
+
+</Tab>
+</Tabs>
+
+## Poin Kunci
+
+- Skema relasional menggunakan kunci primer, kunci asing, dan normalisasi untuk konsistensi.
+- Transaksi mengikuti sifat ACID.
+- SQL mencakup DDL, DML, dan DCL.
+- Indeks mempercepat baca dengan biaya pada tulis dan ruang penyimpanan.
+- NoSQL memiliki beberapa keluarga dengan kecocokan berbeda terhadap kebutuhan.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  Normalisasi bukan tujuan akhir. Untuk kebutuhan pelaporan atau kinerja tertentu, denormalisasi
+  bisa tepat selama konsekuensi redundansinya dikelola.
+</Callout>
+
+## Contoh Nyata
+
+Sistem perpustakaan memakai tabel anggota, buku, dan peminjaman dengan kunci asing. Peminjaman mencatat tanggal pinjam dan kembali dalam satu transaksi sehingga stok tidak pernah negatif. Untuk log aktivitas berformat fleksibel, sistem memakai penyimpanan dokumen terpisah karena strukturnya berubah-ubah.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu SQL?">
+    **SQL (Structured Query Language)** adalah bahasa standar untuk membuat, mengubah, mengambil,
+    dan mengatur izin data pada basis data relasional.
+  </Accordion>
+  <Accordion title="Apa Itu ACID?">
+    **ACID** adalah empat sifat transaksi: **Atomicity** (utuh atau batal), **Consistency**
+    (konsisten), **Isolation** (terisolasi), dan **Durability** (tahan gangguan).
+  </Accordion>
+  <Accordion title="Apa Itu NoSQL?">
+    **NoSQL (Not Only SQL)** adalah keluarga basis data non-relasional seperti dokumen, key-value,
+    kolom lebar, dan graf. Istilah ini menekankan bahwa pilihan database tidak selalu relasional.
+  </Accordion>
+  <Accordion title="Apa Itu Kunci Asing?">
+    **Kunci asing** (foreign key) adalah kolom yang merujuk kunci primer di tabel lain sehingga
+    hubungan antar tabel terjaga.
+  </Accordion>
+</Accordions>

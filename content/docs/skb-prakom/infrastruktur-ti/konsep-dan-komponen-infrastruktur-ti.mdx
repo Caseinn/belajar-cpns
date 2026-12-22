@@ -1,0 +1,127 @@
+---
+title: Konsep dan Komponen Infrastruktur TI
+description: Lapisan infrastruktur, komponen utama, dan pertimbangan perancangan.
+---
+
+## Ringkasan
+
+Infrastruktur teknologi informasi (TI) adalah fondasi fisik dan virtual tempat aplikasi serta data berjalan. Isinya mencakup jaringan, server, penyimpanan, pusat data, dan layanan komputasi awan. Pengelolaannya menekankan ketersediaan, kinerja, keamanan, dan efisiensi biaya.
+
+Infrastruktur yang baik tidak selalu yang paling mahal, tetapi yang sesuai kebutuhan. Jika fondasi terlalu lemah, aplikasi bagus pun akan terasa lambat, sering mati, atau sulit diamankan.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan infrastruktur sebuah kota: listrik, air bersih, jalan, saluran pembuangan, dan jaringan
+  internet. Warga tidak selalu melihat pipa dan kabelnya, tetapi kehidupan kota bergantung padanya.
+  Infrastruktur TI adalah "pipa dan jalan" digital yang membuat aplikasi dan layanan dapat berjalan.
+</Callout>
+
+## Pembahasan
+
+### Komponen Utama Infrastruktur
+
+- **Perangkat komputasi**: server, workstation, laptop, dan perangkat mobile.
+- **Penyimpanan**: disk lokal, direct-attached storage, NAS (Network Attached Storage), SAN (Storage Area Network), dan penyimpanan objek.
+- **Jaringan**: kabel, switch, router, akses nirkabel, firewall, dan jalur WAN (Wide Area Network).
+- **Fasilitas**: ruang server atau pusat data dengan daya, pendinginan, dan pengamanan fisik.
+- **Platform**: sistem operasi, hypervisor, container runtime, basis data, dan middleware.
+- **Layanan pengelolaan**: pemantauan, backup, manajemen identitas, dan otomasi.
+
+### Lapisan Infrastruktur
+
+Infrastruktur dapat dilihat berlapis: fasilitas, perangkat keras, virtualisasi, sistem operasi, platform layanan, lalu aplikasi. Gangguan pada lapisan bawah berdampak luas ke lapisan atas, sehingga rancangan berlapis perlu mempertimbangkan redundansi dan isolasi kegagalan.
+
+<Steps>
+<Step>
+
+**Mulai dari Kebutuhan Layanan**
+
+Tentukan tingkat ketersediaan, kinerja, dan keamanan yang dibutuhkan aplikasi serta pengguna, bukan memilih perangkat lebih dulu.
+
+</Step>
+<Step>
+
+**Rancang Topologi dan Redundansi**
+
+Tentukan komponen yang perlu ganda, jalur jaringan cadangan, dan pembagian beban agar tidak ada titik kegagalan tunggal.
+
+</Step>
+<Step>
+
+**Pilih Platform dan Lokasi**
+
+Putuskan komponen yang dijalankan sendiri, di pusat data, atau di layanan awan sesuai kebutuhan.
+
+</Step>
+<Step>
+
+**Siapkan Operasi dan Pemantauan**
+
+Rencanakan pemantauan, backup, pembaruan, kapasitas, dan prosedur pemulihan sejak awal.
+
+</Step>
+</Steps>
+
+### Pertimbangan Perancangan
+
+- **Ketersediaan**: hindari titik kegagalan tunggal pada komponen kritikal.
+- **Skalabilitas**: pilih pola skala vertikal (menambah sumber daya pada satu mesin) atau horizontal (menambah node).
+- **Kinerja**: perhatikan latensi jaringan, kapasitas input/output penyimpanan, dan beban puncak.
+- **Keamanan**: terapkan segmentasi, akses minimum, dan pembaruan berkala.
+- **Biaya total kepemilikan**: hitung pengadaan, operasi, lisensi, pelatihan, dan penggantian.
+
+### On-Premise, Cloud, dan Hybrid
+
+<Tabs items={['On-Premise', 'Cloud', 'Hybrid']}>
+<Tab value="On-Premise">
+
+Infrastruktur dimiliki dan dioperasikan sendiri. Cocok bila kedaulatan data, kepatuhan, atau kebutuhan khusus menuntut kendali penuh.
+
+</Tab>
+<Tab value="Cloud">
+
+Sumber daya disewa dari penyedia layanan awan. Cocok untuk elastisitas, kecepatan penyediaan, dan beban yang berubah-ubah.
+
+</Tab>
+<Tab value="Hybrid">
+
+Menggabungkan keduanya. Misalnya data sensitif tetap di pusat data sendiri, sementara portal layanan memakai layanan awan.
+
+</Tab>
+</Tabs>
+
+## Poin Kunci
+
+- Infrastruktur TI terdiri dari komputasi, penyimpanan, jaringan, fasilitas, platform, dan layanan pengelolaan.
+- Gangguan lapisan bawah berdampak luas sehingga perlu redundansi dan isolasi kegagalan.
+- Perancangan menyeimbangkan ketersediaan, skalabilitas, kinerja, keamanan, dan biaya.
+- Pilihan on-premise, cloud, atau hybrid dipengaruhi kepatuhan dan kebutuhan beban kerja.
+- Fondasi yang baik dinilai dari layanan yang didukungnya, bukan dari spesifikasi perangkat semata.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  Membeli server berkapasitas besar bukan otomatis membuat layanan andal. Ketersediaan ditentukan
+  oleh rancangan, pemeliharaan, dan prosedur operasi, bukan hanya kekuatan perangkat.
+</Callout>
+
+## Contoh Nyata
+
+Aplikasi perizinan membutuhkan ketersediaan tinggi pada jam kerja. Tim merancang dua server aplikasi di belakang load balancer, basis data dengan replikasi, jaringan dua jalur, serta pemantauan dan backup teruji. Sebagian layanan pendukung memakai cloud agar dapat menyesuaikan kebutuhan saat lonjakan permohonan.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Bedanya NAS dan SAN?">
+    **NAS (Network Attached Storage)** memberi akses berbagi berkas melalui jaringan. **SAN (Storage
+    Area Network)** memberi akses penyimpanan tingkat blok melalui jaringan khusus.
+  </Accordion>
+  <Accordion title="Apa Itu Hypervisor dan Container?">
+    **Hypervisor** adalah perangkat lunak yang menjalankan beberapa mesin virtual di atas perangkat
+    keras. **Container** mengemas aplikasi beserta dependensinya dan berbagi kernel sistem operasi
+    host.
+  </Accordion>
+  <Accordion title="Apa Itu Titik Kegagalan Tunggal?">
+    **Titik kegagalan tunggal** (single point of failure) adalah komponen yang bila gagal
+    menyebabkan seluruh layanan berhenti.
+  </Accordion>
+</Accordions>

@@ -1,0 +1,124 @@
+---
+title: Pemantauan, Pelaporan, dan Risiko Pihak Ketiga
+description: Indikator risiko, pelaporan, audit, dan manajemen risiko pemasok.
+---
+
+## Ringkasan
+
+Manajemen risiko tidak berhenti setelah pengendalian diterapkan. Risiko perlu dipantau, dilaporkan, dan ditinjau ulang karena ancaman, teknologi, dan organisasi terus berubah. Pihak ketiga seperti penyedia layanan awan, vendor perangkat lunak, atau mitra integrasi juga membawa risiko yang harus dikelola secara khusus.
+
+Tanpa pemantauan, risiko yang dulu kecil bisa membesar tanpa disadari. Tanpa pelaporan, pimpinan tidak punya gambaran untuk mengambil keputusan. Tanpa pengelolaan pemasok, ketergantungan pada satu pihak bisa menjadi titik lemah besar.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan merawat kendaraan. Indikator bahan bakar, suhu mesin, dan tekanan ban memberi peringatan
+  lebih awal sebelum kerusakan besar terjadi. Pemeriksaan bengkel memberi keyakinan bahwa komponen
+  penting masih layak. Jika banyak komponen kendaraan berasal dari satu pemasok yang sama, Anda juga
+  perlu rencana cadangan jika pasokan itu terganggu.
+</Callout>
+
+## Pembahasan
+
+### Indikator Risiko
+
+Key risk indicator (KRI) atau indikator risiko utama memberi peringatan dini bahwa risiko mendekati batas toleransi. Contoh KRI TI: jumlah kerentanan kritis yang belum ditambal, tingkat kegagalan perubahan, waktu pemulihan rata-rata, jumlah akun tidak aktif, atau persentase backup yang berhasil diuji. Ambang batas ditetapkan dan pemilik risiko menerima peringatan saat ambang terlampaui.
+
+### Pelaporan, Audit, dan Pembelajaran
+
+<Tabs items={['Pelaporan', 'Audit', 'Pembelajaran Insiden']}>
+<Tab value="Pelaporan">
+
+Laporan risiko berkala kepada manajemen dan komite tata kelola memuat perubahan profil risiko, kejadian signifikan, status tindakan perlakuan, dan risiko baru.
+
+</Tab>
+<Tab value="Audit">
+
+Audit dan evaluasi independen memberi keyakinan apakah pengendalian berjalan sesuai desain. Temuan audit menjadi masukan perbaikan, bukan sekadar laporan.
+
+</Tab>
+<Tab value="Pembelajaran Insiden">
+
+Insiden dan hampir-insiden dianalisis untuk menemukan akar masalah tanpa mencari kambing hitam. Pembelajarannya dicatat untuk memperbaiki daftar risiko dan pengendalian.
+
+</Tab>
+</Tabs>
+
+### Mengelola Risiko Pihak Ketiga
+
+Pemasok membawa risiko ketersediaan, keamanan, kepatuhan, dan konsentrasi. Praktik pengelolaannya mencakup:
+
+- Penilaian risiko sebelum kontrak dan uji tuntas pemasok.
+- Klausul keamanan, kerahasiaan, SLA (Service Level Agreement), dan kewajiban pemberitahuan insiden.
+- Pemantauan berkala kinerja dan sertifikasi pemasok.
+- Rencana keluar atau portabilitas data untuk mengurangi ketergantungan.
+- Identifikasi risiko konsentrasi bila banyak layanan kritikal memakai pemasok yang sama.
+
+<Steps>
+<Step>
+
+**Identifikasi Kebutuhan**
+
+Tentukan layanan atau komponen apa yang akan diserahkan ke pihak ketiga dan seberapa kritikal.
+
+</Step>
+<Step>
+
+**Uji Tuntas dan Kontrak**
+
+Nilai kemampuan, keamanan, dan kepatuhan pemasok, lalu tuangkan kewajiban penting dalam kontrak.
+
+</Step>
+<Step>
+
+**Pantau Kinerja**
+
+Periksa pencapaian SLA, insiden, perubahan layanan, dan hasil audit berkala.
+
+</Step>
+<Step>
+
+**Siapkan Rencana Keluar**
+
+Pastikan data dapat dipindahkan dan layanan dapat dialihkan bila hubungan dengan pemasok berakhir.
+
+</Step>
+</Steps>
+
+## Poin Kunci
+
+- KRI membantu mendeteksi risiko yang mendekati toleransi lebih awal.
+- Pelaporan risiko berkala menjaga kesadaran manajemen dan memicu tindakan.
+- Audit memberi keyakinan independen atas efektivitas pengendalian.
+- Risiko pemasok dikelola sepanjang hubungan kontrak, termasuk rencana keluar.
+- Risiko konsentrasi muncul bila terlalu banyak layanan bergantung pada satu pemasok.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  Menandatangani kontrak dengan pemasok tidak memindahkan seluruh tanggung jawab layanan kepada
+  pemasok. Organisasi tetap bertanggung jawab kepada pengguna dan pihak berwenang.
+</Callout>
+
+## Contoh Nyata
+
+Seorang pemilik risiko memantau indikator "umur kerentanan kritis". Ketika ada 12 kerentanan kritis yang belum ditambal lebih dari 30 hari, KRI terlampaui dan dilaporkan ke komite TI. Komite memprioritaskan jendela pemeliharaan dan meminta rencana perbaikan dari tim operasi. Pada saat yang sama, tim vendor memeriksa apakah pemasok layanan awan memenuhi komitmen pemberitahuan insiden.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu KRI?">
+    **KRI (Key Risk Indicator)** adalah indikator utama yang memberi peringatan dini ketika risiko
+    mendekati batas toleransi organisasi.
+  </Accordion>
+  <Accordion title="Apa Itu TPRM?">
+    **TPRM (Third-Party Risk Management)** adalah pengelolaan risiko yang berasal dari pemasok,
+    vendor, dan mitra pihak ketiga.
+  </Accordion>
+  <Accordion title="Apa Itu Risiko Konsentrasi?">
+    **Risiko konsentrasi** terjadi ketika banyak layanan atau proses kritikal bergantung pada satu
+    pemasok, lokasi, atau teknologi yang sama sehingga satu gangguan berdampak luas.
+  </Accordion>
+  <Accordion title="Apa Itu Rencana Keluar?">
+    **Rencana keluar** (exit plan) adalah rencana untuk memindahkan data dan layanan bila kerja sama
+    dengan pemasok berakhir atau bermasalah.
+  </Accordion>
+</Accordions>

@@ -1,0 +1,129 @@
+---
+title: Arsitektur dan Integrasi Data
+description: Gudang data, data lake, lakehouse, ETL/ELT, dan master data management.
+---
+
+## Ringkasan
+
+Arsitektur data adalah rancangan tentang bagaimana data disimpan, diintegrasikan, dan dialirkan dari sistem sumber ke pengguna yang membutuhkan. Integrasi data adalah upaya menyatukan data dari banyak aplikasi agar bisa digabungkan tanpa duplikasi dan konflik makna.
+
+Tujuannya sederhana: setiap unit melihat angka yang sama dari sumber yang sama. Tanpa arsitektur dan integrasi yang baik, laporan menghabiskan banyak waktu untuk mencocokkan data dan hasilnya tetap diperdebatkan.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan sebuah pasar induk. Barang datang dari banyak petani (sistem sumber), lalu ditimbang,
+  dikelompokkan, dan disimpan di gudang. Ada gudang yang tertata rapi untuk pesanan toko (data
+  warehouse), ada gudang besar berisi barang mentah aneka bentuk (data lake), dan ada gudang modern
+  yang bisa keduanya (lakehouse). Arsitektur data adalah denah pasar dan jalur distribusinya.
+</Callout>
+
+## Pembahasan
+
+### Komponen Arsitektur Data
+
+Arsitektur data mencakup sumber data, jalur integrasi, tempat penyimpanan, layanan akses, serta tata kelola dan keamanan. Rancangan sebaiknya mengikuti kebutuhan bisnis: apakah data dibutuhkan untuk pelaporan, operasional harian, atau analitik lanjutan.
+
+### Memilih Tempat Penyimpanan
+
+<Tabs items={['Data Warehouse', 'Data Lake', 'Data Lakehouse']}>
+<Tab value="Data Warehouse">
+
+**Data warehouse** atau gudang data menyimpan data terstruktur yang sudah dimodelkan untuk pelaporan dan analitik. Cocok jika pertanyaan pelaporan sudah jelas dan data perlu konsisten cepat.
+
+</Tab>
+<Tab value="Data Lake">
+
+**Data lake** menyimpan data mentah dalam berbagai format dalam jumlah besar, termasuk data yang belum dimodelkan. Fleksibel, tetapi tanpa pengelolaan bisa berubah menjadi "rawa data" yang sulit ditelusuri.
+
+</Tab>
+<Tab value="Data Lakehouse">
+
+**Data lakehouse** menggabungkan fleksibilitas data lake dengan kemampuan manajemen seperti skema, transaksi, dan tata kelola ala gudang data.
+
+</Tab>
+</Tabs>
+
+### ETL dan ELT
+
+- **Extract, Transform, Load (ETL)**: data diambil, diubah sesuai aturan, lalu dimuat ke penyimpanan target.
+- **Extract, Load, Transform (ELT)**: data diambil, langsung dimuat ke penyimpanan target, lalu diubah di sana.
+
+Pilihan bergantung pada volume, kebutuhan kualitas, latensi, dan kemampuan platform pengolahan. ELT semakin populer karena penyimpanan modern mampu mengolah data berskala besar.
+
+### Master Data Management
+
+Master data management (MDM) adalah proses menyatukan data referensi utama seperti data pegawai, organisasi, dan lokasi agar setiap sistem memakai definisi dan nilai yang konsisten. MDM memerlukan aturan pengelolaan, pencocokan identitas, dan proses perbaikan data.
+
+### Aliran Data dan Layanan Data
+
+<Steps>
+<Step>
+
+**Identifikasi Sumber**
+
+Catat aplikasi sumber, pemilik data, format, dan frekuensi perubahan data.
+
+</Step>
+<Step>
+
+**Pilih Jalur Integrasi**
+
+Tentukan apakah data dipindahkan secara batch, mikro-batch, atau real-time melalui streaming sesuai kebutuhan kesegaran data.
+
+</Step>
+<Step>
+
+**Bersihkan dan Standarkan**
+
+Samakan format, satukan istilah, dan tangani data ganda sebelum dipakai luas.
+
+</Step>
+<Step>
+
+**Sajikan melalui Layanan Data**
+
+Bagikan data melalui API atau kueri terkendali agar aplikasi memakai data bersama tanpa saling menyalin.
+
+</Step>
+</Steps>
+
+## Poin Kunci
+
+- Arsitektur data menghubungkan sumber, integrasi, penyimpanan, dan akses.
+- Data warehouse, data lake, dan lakehouse memiliki karakter dan kegunaan berbeda.
+- ETL dan ELT adalah dua pendekatan transformasi data.
+- MDM menjaga konsistensi data utama lintas sistem.
+- Layanan data seperti API membantu aplikasi berbagi data secara terkendali.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  Data lake bukan tempat membuang semua berkas tanpa aturan. Tanpa katalog, definisi, dan
+  pengelolaan akses, data lake justru menyulitkan orang menemukan data yang benar dan bisa
+  menimbulkan risiko keamanan.
+</Callout>
+
+## Contoh Nyata
+
+Instansi memiliki data pegawai di tiga aplikasi dengan format berbeda. Tim membangun pipeline ELT ke gudang data, menetapkan nomor induk pegawai sebagai kunci identitas, lalu menyajikan satu layanan data pegawai yang dipakai aplikasi lain. Input ganda berkurang dan laporan kepegawaian memakai angka yang sama.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu ETL dan ELT?">
+    **ETL (Extract, Transform, Load)** mengubah data sebelum dimuat. **ELT (Extract, Load,
+    Transform)** memuat data mentah lebih dulu lalu mengubahnya di penyimpanan target.
+  </Accordion>
+  <Accordion title="Apa Itu MDM?">
+    **MDM (Master Data Management)** adalah praktik mengelola data master agar konsisten di seluruh
+    sistem, termasuk aturan, pemilik, dan proses perbaikan data.
+  </Accordion>
+  <Accordion title="Apa Itu Streaming dan Batch?">
+    **Batch** memproses data dalam kelompok pada waktu tertentu, misalnya setiap malam.
+    **Streaming** memproses data terus-menerus saat kejadian berlangsung sehingga data lebih cepat
+    tersedia.
+  </Accordion>
+  <Accordion title="Apa Itu API?">
+    **API (Application Programming Interface)** adalah kontrak terstruktur yang memungkinkan
+    aplikasi meminta atau mengirim data ke sistem lain secara terkendali.
+  </Accordion>
+</Accordions>

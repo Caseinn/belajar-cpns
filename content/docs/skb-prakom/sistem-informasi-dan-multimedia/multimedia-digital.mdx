@@ -1,0 +1,137 @@
+---
+title: Multimedia Digital
+description: Jenis media, kompresi, codec, container, resolusi, bitrate, streaming, dan warna.
+---
+
+## Ringkasan
+
+Multimedia digital menggabungkan beberapa jenis media seperti teks, gambar, audio, video, dan animasi dalam satu pengalaman interaktif. Pemahaman format, kompresi, dan parameter teknis penting untuk memilih solusi yang sesuai kebutuhan tampilan, distribusi, dan perangkat pengguna.
+
+Kualitas multimedia selalu merupakan kompromi antara tampilan, ukuran berkas, dan kecepatan pengiriman. Keputusan yang tepat bergantung pada siapa pengguna, di mana media akan ditonton, dan seberapa penting detail visual atau suara.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan mengirim air melalui selang. Airnya bisa dialirkan deras dengan selang lebar (bitrate
+  tinggi) atau pelan dengan selang kecil (bitrate rendah). Jika selangnya sempit tetapi air
+  dialirkan terlalu deras, tumpahan dan tersendat terjadi. Streaming video juga begitu: resolusi dan
+  bitrate harus cocok dengan jaringan dan perangkat penonton.
+</Callout>
+
+## Pembahasan
+
+### Jenis Media Digital
+
+- **Teks**: informasi berbasis karakter, termasuk tipografi dan format dokumen.
+- **Gambar**: bitmap atau raster tersusun piksel, dan vektor tersusun objek matematis.
+- **Audio**: suara digital dengan parameter jumlah sampel per detik (sample rate), kedalaman bit (bit depth), dan jumlah kanal.
+- **Video**: urutan bingkai gambar dengan parameter resolusi, frame rate, dan bitrate.
+- **Animasi**: perubahan posisi atau properti objek sepanjang waktu.
+
+### Kompresi, Codec, dan Container
+
+<Tabs items={['Kompresi Lossless', 'Kompresi Lossy']}>
+<Tab value="Kompresi Lossless">
+
+Data dapat dipulihkan persis seperti aslinya. Ukuran berkas berkurang tetapi tidak membuang detail. Contohnya format gambar PNG (Portable Network Graphics) untuk gambar dengan garis tajam atau transparansi.
+
+</Tab>
+<Tab value="Kompresi Lossy">
+
+Membuang sebagian informasi yang kurang terasa oleh indra untuk mengurangi ukuran jauh lebih besar. Contohnya JPEG (Joint Photographic Experts Group) untuk foto atau H.264 untuk video. Kualitas turun sedikit, tetapi ukuran jauh lebih hemat.
+
+</Tab>
+</Tabs>
+
+**Codec** adalah algoritma pengodean audio atau video, misalnya H.264, H.265, VP9, dan AV1 untuk video, serta AAC (Advanced Audio Coding) dan Opus untuk audio. **Container** adalah wadah yang memuat jalur video, audio, subtitle, dan metadata, misalnya MP4, MKV, dan WebM. Codec dan container berbeda: satu MP4 bisa memuat video H.264 dan audio AAC.
+
+### Resolusi, Bitrate, dan Streaming
+
+Resolusi menentukan jumlah piksel bingkai, misalnya 1920×1080. Frame rate menentukan jumlah bingkai per detik. Bitrate mengatur jumlah data per detik; bitrate lebih tinggi umumnya memberi kualitas lebih baik dengan ukuran lebih besar. Streaming adaptif menyesuaikan kualitas dengan kondisi jaringan; HLS (HTTP Live Streaming) dan DASH (Dynamic Adaptive Streaming over HTTP) adalah contoh protokol yang memecah media menjadi segmen dan menyajikan kualitas bertingkat.
+
+### Warna dan Format Gambar
+
+<Tabs items={['RGB', 'CMYK']}>
+<Tab value="RGB">
+
+Model warna aditif berbasis cahaya merah, hijau, dan biru, dipakai untuk tampilan layar, kamera, dan media digital.
+
+</Tab>
+<Tab value="CMYK">
+
+Model warna subtraktif berbasis cyan, magenta, yellow, dan key (hitam), dipakai untuk percetakan.
+
+</Tab>
+</Tabs>
+
+Format gambar populer meliputi JPEG (lossy untuk foto), PNG (lossless dengan transparansi), WebP dan AVIF (AV1 Image File Format, kompresi modern), serta SVG (Scalable Vector Graphics, gambar vektor yang dapat diperbesar tanpa pecah).
+
+<Steps>
+<Step>
+
+**Tentukan Tujuan dan Perangkat**
+
+Tentukan media untuk apa, siapa penontonnya, dan perangkat atau jaringan yang dipakai.
+
+</Step>
+<Step>
+
+**Pilih Format dan Codec**
+
+Sesuaikan pilihan kompresi, codec, dan container dengan kebutuhan kualitas serta kompatibilitas.
+
+</Step>
+<Step>
+
+**Atur Resolusi dan Bitrate**
+
+Pilih parameter yang seimbang, bukan langsung yang terbesar, lalu uji pada perangkat nyata.
+
+</Step>
+<Step>
+
+**Periksa dan Optimalkan**
+
+Tinjau hasil pada kecepatan jaringan berbeda dan ukuran berkas sebelum diterbitkan.
+
+</Step>
+</Steps>
+
+## Poin Kunci
+
+- Multimedia menggabungkan teks, gambar, audio, video, dan animasi.
+- Codec mengodekan data; container membungkus jalur media dan metadata.
+- Resolusi, frame rate, dan bitrate menentukan kualitas serta ukuran.
+- RGB untuk layar, CMYK untuk cetak; format gambar dipilih sesuai kebutuhan.
+- Streaming adaptif menjaga pengalaman menonton di jaringan yang berubah-ubah.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  Ekstensi file seperti .mp4 adalah container, bukan codec. Mengganti ekstensi tidak mengubah isi
+  video; yang menentukan kompresi adalah codec di dalamnya.
+</Callout>
+
+## Contoh Nyata
+
+Video pelatihan yang akan ditonton melalui jaringan seluler diekspor dengan resolusi 720p, frame rate 30 frame per detik (fps), codec video H.264, audio AAC, dan container MP4 pada bitrate sedang agar dapat diputar lancar dengan ukuran berkas wajar. Versi gambar sampulnya disimpan sebagai WebP agar ringan dimuat.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu Codec dan Container?">
+    **Codec** adalah algoritma untuk mengompresi atau mendekompresi audio dan video. **Container**
+    adalah format wadah yang memuat jalur media, subtitle, dan metadata, misalnya MP4 atau WebM.
+  </Accordion>
+  <Accordion title="Apa Itu Bitrate?">
+    **Bitrate** adalah jumlah data yang diproses atau dikirim per satuan waktu, biasanya diukur
+    dalam kilobit per detik (kbps) atau megabit per detik (Mbps).
+  </Accordion>
+  <Accordion title="Apa Itu HLS dan DASH?">
+    **HLS (HTTP Live Streaming)** dan **DASH (Dynamic Adaptive Streaming over HTTP)** adalah
+    protokol streaming adaptif yang menyajikan media dalam segmen dengan pilihan kualitas sesuai
+    kondisi jaringan.
+  </Accordion>
+  <Accordion title="Apa Itu RGB dan CMYK?">
+    **RGB (Red, Green, Blue)** adalah model warna untuk layar. **CMYK (Cyan, Magenta, Yellow,
+    Key/Black)** adalah model warna untuk cetak.
+  </Accordion>
+</Accordions>

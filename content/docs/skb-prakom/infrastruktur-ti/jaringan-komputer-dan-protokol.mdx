@@ -1,0 +1,125 @@
+---
+title: Jaringan Komputer dan Protokol
+description: OSI, TCP/IP, perangkat jaringan, VLAN, routing, DNS, dan DHCP.
+---
+
+## Ringkasan
+
+Jaringan komputer memungkinkan perangkat bertukar data. Agar pertukaran itu berjalan, perangkat mengikuti kesepakatan aturan yang disebut protokol. Memahami model lapisan, protokol inti, dan perangkat jaringan membantu Anda merancang, mengoperasikan, dan memecahkan masalah jaringan.
+
+Jaringan adalah jalur penghubung antara pengguna dan aplikasi. Masalah kecil seperti alamat IP ganda, DNS salah, atau aturan firewall yang terlalu ketat bisa membuat layanan terasa mati padahal servernya hidup.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan layanan pos. Agar surat sampai, diperlukan alamat rumah (alamat IP), nama penerima (nama
+  domain), sopir dan jalan (router), petugas yang meneruskan di tiap lingkungan (switch), serta
+  aturan barang apa yang boleh dikirim (firewall). Setiap lapisan punya peran sendiri, mirip lapisan
+  jaringan komputer.
+</Callout>
+
+## Pembahasan
+
+### Model Lapisan OSI dan TCP/IP
+
+Model OSI memiliki tujuh lapisan: physical, data link, network, transport, session, presentation, dan application. Model TCP/IP menyederhanakannya menjadi empat lapisan: akses jaringan, internet, transport, dan aplikasi.
+
+<Tabs items={['TCP', 'UDP']}>
+<Tab value="TCP">
+
+**Transmission Control Protocol (TCP)** menyediakan koneksi andal: paket diurutkan, dikonfirmasi, dan dikirim ulang jika hilang. Cocok untuk web, surel, dan transfer berkas.
+
+</Tab>
+<Tab value="UDP">
+
+**User Datagram Protocol (UDP)** mengirim data tanpa jaminan urutan atau pengiriman ulang, sehingga lebih cepat dan hemat. Cocok untuk panggilan video atau gim yang membutuhkan latensi rendah.
+
+</Tab>
+</Tabs>
+
+### Protokol dan Perangkat Jaringan
+
+Protokol penting meliputi IP (Internet Protocol) untuk pengalamatan dan routing, DNS (Domain Name System) untuk menerjemahkan nama domain menjadi alamat IP, DHCP (Dynamic Host Configuration Protocol) untuk memberi alamat IP dan konfigurasi jaringan secara otomatis, HTTP (Hypertext Transfer Protocol) dan HTTPS (HTTP Secure) untuk layanan web, TLS (Transport Layer Security) untuk enkripsi koneksi, dan SSH (Secure Shell) untuk administrasi jarak jauh.
+
+Perangkat jaringan utamanya: switch meneruskan data berdasarkan alamat MAC (Media Access Control), router meneruskan paket antarjaringan berdasarkan alamat IP, access point melayani perangkat nirkabel, dan load balancer membagi beban ke beberapa server.
+
+### VLAN dan Routing
+
+VLAN (Virtual Local Area Network) memisahkan jaringan secara logis dalam satu perangkat fisik, misalnya jaringan tamu berbeda dari jaringan pegawai. Komunikasi antar-VLAN membutuhkan routing atau switch lapisan tiga. Alamat IP dibagi menjadi bagian jaringan dan host melalui subnet mask atau notasi CIDR. Routing statis menetapkan jalur manual, sedangkan routing dinamis seperti OSPF (Open Shortest Path First) atau BGP (Border Gateway Protocol) menyesuaikan jalur berdasarkan kondisi jaringan.
+
+### Diagnosis Jaringan
+
+<Steps>
+<Step>
+
+**Periksa Lapisan Fisik**
+
+Pastikan kabel, lampu indikator, dan perangkat menyala serta tersambung.
+
+</Step>
+<Step>
+
+**Periksa Pengalamatan**
+
+Cek alamat IP, gateway, dan DNS pada perangkat. Pastikan tidak ada alamat IP ganda.
+
+</Step>
+<Step>
+
+**Uji Keterjangkauan dan Jalur**
+
+Gunakan `ping` untuk uji keterjangkauan, `traceroute` untuk melihat jalur, dan `nslookup` untuk memeriksa DNS.
+
+</Step>
+<Step>
+
+**Periksa Layanan dan Aturan**
+
+Uji koneksi ke port layanan, lalu periksa firewall, proxy, atau aturan keamanan yang mungkin memblokir.
+
+</Step>
+</Steps>
+
+## Poin Kunci
+
+- Model OSI dan TCP/IP membagi fungsi komunikasi menjadi lapisan.
+- TCP andal dan berurutan; UDP cepat tanpa jaminan.
+- Switch bekerja dengan MAC dan VLAN; router bekerja dengan alamat IP dan tabel routing.
+- DNS menerjemahkan nama domain; DHCP memberi alamat IP otomatis.
+- Diagnosis jaringan dimulai dari lapisan fisik lalu naik ke lapisan aplikasi.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  Alamat IP dan alamat MAC berbeda. IP adalah alamat logis yang bisa berubah sesuai jaringan,
+  sedangkan MAC adalah alamat fisik perangkat jaringan yang melekat pada perangkat keras.
+</Callout>
+
+## Contoh Nyata
+
+Pengguna melaporkan tidak dapat membuka situs internal. Pemeriksaan menunjukkan `ping` ke gateway berhasil dan DNS mengembalikan alamat yang benar, tetapi akses HTTPS ditolak. Akar masalah ditemukan pada aturan firewall yang terlalu ketat dan diperbaiki setelah verifikasi tim keamanan.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu OSI dan TCP/IP?">
+    **OSI (Open Systems Interconnection)** adalah model referensi tujuh lapisan komunikasi jaringan.
+    **TCP/IP** adalah kumpulan protokol internet yang menjadi dasar komunikasi modern.
+  </Accordion>
+  <Accordion title="Apa Itu VLAN?">
+    **VLAN (Virtual Local Area Network)** adalah pemisahan jaringan secara logis sehingga perangkat
+    berbeda fungsi dapat berada di jaringan virtual terpisah walau memakai perangkat fisik yang
+    sama.
+  </Accordion>
+  <Accordion title="Apa Itu CIDR?">
+    **CIDR (Classless Inter-Domain Routing)** adalah cara menulis rentang alamat IP dengan notasi
+    seperti `192.168.1.0/24` untuk menunjukkan panjang awalan jaringan.
+  </Accordion>
+  <Accordion title="Apa Itu DHCP?">
+    **DHCP (Dynamic Host Configuration Protocol)** membantu perangkat memperoleh alamat IP, gateway,
+    dan server DNS secara otomatis saat tersambung ke jaringan.
+  </Accordion>
+  <Accordion title="Apa Itu OSPF dan BGP?">
+    **OSPF (Open Shortest Path First)** dan **BGP (Border Gateway Protocol)** adalah protokol
+    routing dinamis. OSPF umum dipakai di dalam jaringan organisasi, sedangkan BGP banyak dipakai
+    untuk pertukaran rute antarinstitusi di internet.
+  </Accordion>
+</Accordions>

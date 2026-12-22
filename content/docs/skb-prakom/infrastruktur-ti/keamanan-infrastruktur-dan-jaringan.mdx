@@ -1,0 +1,128 @@
+---
+title: Keamanan Infrastruktur dan Jaringan
+description: Firewall, IDS/IPS, VPN, segmentasi, hardening, dan zero trust.
+---
+
+## Ringkasan
+
+Keamanan infrastruktur dan jaringan melindungi perangkat, jalur komunikasi, dan layanan dari akses serta gangguan yang tidak sah. Pendekatannya berlapis: mengamankan batas jaringan, membatasi gerakan lateral, memantau aktivitas, dan mengurangi permukaan serangan.
+
+Tidak ada satu alat yang cukup untuk melindungi seluruh infrastruktur. Keamanan yang baik menggabungkan teknologi, konfigurasi aman, prosedur operasi, dan perilaku pengguna.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan keamanan sebuah gedung perkantoran. Ada pos satpam dan pintu utama (firewall), kamera
+  pengawas (IDS), petugas yang menghentikan orang mencurigakan (IPS), kartu akses per lantai
+  (segmentasi), dan brankas terkunci di ruang khusus (hardening dan enkripsi). Setiap lapisan saling
+  melengkapi; jika satu terlewati, lapisan lain masih melindungi.
+</Callout>
+
+## Pembahasan
+
+### Kontrol Jaringan Utama
+
+<Tabs items={['Firewall', 'IDS dan IPS', 'VPN', 'Segmentasi']}>
+<Tab value="Firewall">
+
+Menyaring lalu lintas berdasarkan alamat, port, protokol, atau aplikasi sesuai kebijakan yang ditetapkan.
+
+</Tab>
+<Tab value="IDS dan IPS">
+
+**IDS (Intrusion Detection System)** mendeteksi pola atau perilaku mencurigakan dan memberi peringatan. **IPS (Intrusion Prevention System)** dapat mengambil tindakan aktif untuk memblokir serangan tersebut.
+
+</Tab>
+<Tab value="VPN">
+
+**Virtual Private Network** membangun terowongan terenkripsi untuk akses jarak jauh melalui jaringan publik agar seolah berada di jaringan internal.
+
+</Tab>
+<Tab value="Segmentasi">
+
+Memisahkan jaringan berdasarkan fungsi dan tingkat kepercayaan, misalnya DMZ (Demilitarized Zone) untuk layanan publik, jaringan pengguna, dan jaringan manajemen. Segmentasi membatasi gerakan penyerang dari satu bagian ke bagian lain.
+
+</Tab>
+</Tabs>
+
+### Hardening Perangkat
+
+Hardening adalah mengurangi permukaan serangan perangkat dengan menonaktifkan layanan yang tidak perlu, menutup port yang tidak dipakai, mengganti kredensial bawaan, menerapkan pembaruan keamanan (patching), dan membatasi akses administrasi. Konfigurasi aman perlu didokumentasikan dan diaudit secara berkala.
+
+<Steps>
+<Step>
+
+**Kenali Perangkat dan Perannya**
+
+Catat perangkat, layanan yang wajib berjalan, port yang dibuka, dan siapa yang perlu akses.
+
+</Step>
+<Step>
+
+**Kurangi Layanan Tidak Perlu**
+
+Nonaktifkan layanan dan port yang tidak dibutuhkan, hapus akun bawaan yang tidak dipakai, dan ganti kata sandi default.
+
+</Step>
+<Step>
+
+**Terapkan Pembaruan Berkala**
+
+Jadwalkan pembaruan keamanan, uji pada lingkungan pengujian, lalu terapkan ke produksi secara terkendali.
+
+</Step>
+<Step>
+
+**Audit dan Pantau**
+
+Periksa konfigurasi secara berkala, pantau log dan peringatan, serta tindak lanjuti penyimpangan.
+
+</Step>
+</Steps>
+
+### Autentikasi dan Akses
+
+Autentikasi multifaktor atau multi-factor authentication (MFA) menambah lapisan perlindungan saat kata sandi bocor. Manajemen identitas terpusat, pemisahan akun administrator dari akun biasa, serta pencatatan akses membantu mencegah penyalahgunaan. Prinsip least privilege dan pemisahan tugas membatasi dampak bila satu akun terkompromi.
+
+### Zero Trust
+
+Zero trust adalah pendekatan yang tidak menganggap jaringan internal otomatis aman. Setiap permintaan akses diverifikasi berdasarkan identitas, perangkat, dan konteks, dengan akses seminimal mungkin. Prinsipnya meliputi verifikasi berkelanjutan, mikro-segmentasi, dan asumsi bahwa jaringan dapat saja sudah dibobol.
+
+## Poin Kunci
+
+- Firewall, IDS/IPS, VPN, dan segmentasi adalah kontrol jaringan yang saling melengkapi.
+- Hardening mengurangi permukaan serangan perangkat.
+- MFA, least privilege, dan pemisahan tugas membatasi risiko akun.
+- Zero trust memverifikasi setiap akses dan membatasi gerakan lateral.
+- Log dan peringatan harus dipantau agar kontrol benar-benar bekerja.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  Firewall bukan alat yang cukup untuk semua ancaman. Ancaman dari dalam jaringan, perangkat yang
+  tidak dikelola, atau akun dengan hak berlebihan membutuhkan segmentasi, MFA, hardening, dan
+  pemantauan.
+</Callout>
+
+## Contoh Nyata
+
+Server aplikasi publik ditempatkan di DMZ yang terpisah dari basis data internal. Hanya port HTTPS (HTTP Secure) yang dibuka ke publik; akses administrasi melalui VPN dengan MFA. Log firewall dan IDS dipantau, dan percobaan login gagal berulang memicu peringatan ke tim keamanan.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu DMZ?">
+    **DMZ (Demilitarized Zone)** adalah segmen jaringan terpisah yang menampung layanan publik,
+    sehingga bila layanan tersebut diserang, jaringan internal tetap terlindungi.
+  </Accordion>
+  <Accordion title="Apa Itu MFA?">
+    **MFA (Multi-Factor Authentication)** adalah autentikasi yang memakai lebih dari satu bukti
+    identitas, misalnya kata sandi ditambah kode dari ponsel atau kunci keamanan.
+  </Accordion>
+  <Accordion title="Apa Itu Hardening?">
+    **Hardening** adalah proses mengurangi permukaan serangan dengan menyetel konfigurasi perangkat
+    se-aman mungkin, menonaktifkan yang tidak perlu, dan menerapkan pembaruan.
+  </Accordion>
+  <Accordion title="Apa Itu Zero Trust?">
+    **Zero trust** adalah pendekatan keamanan yang memverifikasi setiap akses berdasarkan identitas,
+    perangkat, dan konteks, tanpa menganggap jaringan internal selalu terpercaya.
+  </Accordion>
+</Accordions>

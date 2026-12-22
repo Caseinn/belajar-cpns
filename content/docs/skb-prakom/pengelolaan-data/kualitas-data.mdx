@@ -1,0 +1,125 @@
+---
+title: Kualitas Data
+description: Dimensi kualitas, profil data, pembersihan, dan pemantauan kualitas berkelanjutan.
+---
+
+## Ringkasan
+
+Kualitas data adalah tingkat kesesuaian data dengan penggunaan yang dimaksudkan. Data dianggap berkualitas bukan hanya karena lengkap, tetapi karena akurat, konsisten, tepat waktu, dan tidak menyesatkan keputusan.
+
+Data bermasalah terasa mahal walaupun tidak terlihat: laporan harus diperbaiki manual, pengguna diminta mengisi ulang, surat keputusan salah nama, dan kepercayaan terhadap aplikasi menurun. Karena itu kualitas data perlu diukur dan dijaga seperti kualitas layanan lain.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan memasak sup dari bahan yang segar, takaran tepat, dan resep yang sama setiap kali. Jika
+  sayurnya sudah layu atau garamnya ditambah dua kali, hasilnya berubah walau dapurnya sama.
+  Kualitas data adalah "kesegaran dan ketepatan bahan" sebelum informasi diolah menjadi keputusan.
+</Callout>
+
+## Pembahasan
+
+### Dimensi Kualitas Data
+
+Kualitas data diukur dari beberapa sisi yang saling melengkapi.
+
+<Tabs items={['Akurasi', 'Kelengkapan', 'Konsistensi', 'Ketepatan Waktu']}>
+<Tab value="Akurasi">
+
+Nilai mencerminkan kenyataan. Misalnya alamat pegawai benar-benar sesuai domisili saat ini, bukan alamat lama.
+
+</Tab>
+<Tab value="Kelengkapan">
+
+Atribut penting tidak kosong. Misalnya setiap pegawai memiliki nomor induk dan unit kerja yang terisi.
+
+</Tab>
+<Tab value="Konsistensi">
+
+Nilai sama untuk objek yang sama di seluruh sistem. Nama unit di aplikasi keuangan cocok dengan nama unit di aplikasi persuratan.
+
+</Tab>
+<Tab value="Ketepatan Waktu">
+
+Data tersedia saat dibutuhkan dan mencerminkan kondisi terbaru. Laporan bulan ini tidak memakai data bulan lalu.
+
+</Tab>
+</Tabs>
+
+Dimensi lain yang sering dipakai adalah keunikan (tidak ada duplikasi tak semestinya), validitas (mengikuti format dan domain), serta relevansi (sesuai kebutuhan pengguna).
+
+### Profil Data
+
+Profil data adalah pemeriksaan statistik terhadap struktur, nilai, dan pola data. Tujuannya menemukan nilai kosong, rentang tidak wajar, format salah, dan duplikat sebelum data dipakai. Hasil profil menjadi dasar aturan validasi dan pembersihan.
+
+### Pembersihan dan Perbaikan
+
+<Steps>
+<Step>
+
+**Temukan Masalah**
+
+Gunakan profil data, laporan keluhan, atau pemeriksaan aturan untuk menemukan baris dan kolom bermasalah.
+
+</Step>
+<Step>
+
+**Cari Sumber Masalah**
+
+Tentukan apakah masalah berasal dari validasi input, migrasi lama, sinkronisasi antar sistem, atau kesalahan manusia.
+
+</Step>
+<Step>
+
+**Perbaiki di Sumber**
+
+Perbaiki aturan input dan proses integrasi lebih dahulu agar masalah tidak terus muncul, lalu bersihkan data yang sudah terlanjur salah.
+
+</Step>
+<Step>
+
+**Pantau Ulang**
+
+Pasang pemeriksaan berkala dan indikator kualitas agar masalah baru cepat terdeteksi.
+
+</Step>
+</Steps>
+
+### Pemantauan Berkelanjutan
+
+Kualitas data perlu dipantau secara berkala melalui indikator, laporan, dan aturan otomatis. Pemilik dan pengelola data menerima pemberitahuan bila ambang kualitas dilanggar, mencatat akar masalahnya, dan memantau apakah perbaikan berhasil.
+
+## Poin Kunci
+
+- Kualitas data diukur terhadap penggunaan yang dimaksudkan.
+- Dimensi kualitas mencakup akurasi, kelengkapan, konsistensi, keunikan, validitas, dan ketepatan waktu.
+- Perbaikan data sebaiknya dimulai di sumber.
+- Kualitas harus dipantau berkelanjutan dengan indikator yang jelas.
+- Aturan validasi mencegah masalah baru masuk.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  Kualitas data bukan tanggung jawab tim teknologi informasi (TI) sendirian. Tim TI menyediakan
+  sistem dan aturan, tetapi pemilik data dari unit bisnis yang menentukan makna benar-salah dan
+  prioritas perbaikan.
+</Callout>
+
+## Contoh Nyata
+
+Laporan keuangan instansi menemukan 40 pegawai tercatat ganda dengan format nomor induk berbeda. Tim menstandarkan format nomor, menambahkan aturan validasi saat input, menggabungkan data ganda, lalu memasang pemeriksaan bulanan untuk mendeteksi duplikasi baru.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu Profil Data?">
+    **Profil data** adalah pemeriksaan statistik atas struktur dan nilai data untuk menemukan
+    anomali, nilai kosong, duplikat, atau pola tidak wajar.
+  </Accordion>
+  <Accordion title="Apa Itu Validasi Data?">
+    **Validasi data** adalah aturan yang memeriksa apakah nilai memenuhi format, rentang, atau
+    hubungan logis tertentu sebelum diterima sistem.
+  </Accordion>
+  <Accordion title="Apa Itu Data Steward?">
+    **Data steward** adalah orang yang menjaga kualitas dan makna data sehari-hari sesuai kebijakan
+    pemilik data.
+  </Accordion>
+</Accordions>

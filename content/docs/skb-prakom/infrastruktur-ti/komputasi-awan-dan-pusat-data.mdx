@@ -1,0 +1,132 @@
+---
+title: Komputasi Awan dan Pusat Data
+description: IaaS, PaaS, SaaS, model penerapan cloud, tier pusat data, dan ketahanan.
+---
+
+## Ringkasan
+
+Komputasi awan atau cloud computing menyediakan sumber daya komputasi sebagai layanan melalui jaringan. Pusat data adalah fasilitas fisik tempat server, penyimpanan, dan perangkat jaringan ditempatkan. Keduanya menjadi tulang punggung layanan teknologi informasi (TI) modern dan menuntut perhatian pada ketahanan serta keamanan.
+
+Memilih cloud bukan berarti meninggalkan tanggung jawab. Organisasi tetap bertanggung jawab atas data, identitas, konfigurasi, dan kepatuhan, sementara penyedia mengelola sebagian lapisan teknis di bawahnya.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan membuka usaha katering. Anda bisa menyewa dapur lengkap beserta kompornya (IaaS),
+  menyewa dapur yang sudah dilengkapi meja, alat, dan tata letak siap pakai tetapi Anda yang memasak
+  (PaaS), atau memesan katering siap saji dari katering lain (SaaS). Tanggung jawab Anda berkurang
+  seiring layanan yang disewa, tetapi tanggung jawab atas menu, kebersihan bahan, dan pelanggan
+  tetap ada di tangan Anda.
+</Callout>
+
+## Pembahasan
+
+### Model Layanan Cloud
+
+<Tabs items={['IaaS', 'PaaS', 'SaaS']}>
+<Tab value="IaaS">
+
+**Infrastructure as a Service** menyediakan mesin virtual, jaringan, dan penyimpanan. Pelanggan mengelola sistem operasi, middleware, dan aplikasi. Fleksibel, tetapi menuntut kemampuan operasi TI.
+
+</Tab>
+<Tab value="PaaS">
+
+**Platform as a Service** menyediakan platform runtime, basis data, dan alat pengembangan. Pelanggan fokus pada aplikasi dan data, sementara penyedia mengelola sistem operasi dan infrastruktur platform.
+
+</Tab>
+<Tab value="SaaS">
+
+**Software as a Service** menyediakan aplikasi siap pakai melalui browser atau API (Application Programming Interface). Pengguna mengelola data, akun, izin, dan konfigurasi aplikasi tanpa mengurus server.
+
+</Tab>
+</Tabs>
+
+Tanggung jawab keamanan bersifat bersama (shared responsibility): semakin tinggi tingkat layanan, semakin banyak tanggung jawab teknis yang diambil penyedia, tetapi tanggung jawab atas data dan identitas tetap pada pelanggan.
+
+### Model Penerapan Cloud
+
+- **Public cloud**: sumber daya dimiliki dan dioperasikan penyedia untuk banyak pelanggan.
+- **Private cloud**: infrastruktur privat untuk satu organisasi.
+- **Hybrid cloud**: kombinasi cloud dan infrastruktur on-premise dengan integrasi.
+- **Community cloud**: dibagi oleh beberapa organisasi dengan kebutuhan serupa.
+
+### Pusat Data
+
+Pusat data dirancang untuk menyediakan daya, pendinginan, keamanan fisik, dan konektivitas yang andal. Klasifikasi tier pusat data (misalnya Tier I sampai Tier IV) menggambarkan tingkat redundansi dan ketersediaan fasilitas. Elemen penting antara lain catu daya tak terputus (UPS), generator cadangan, sistem pendingin redundan, deteksi kebakaran, dan pengendalian akses fisik.
+
+### Ketahanan dan Efisiensi
+
+<Steps>
+<Step>
+
+**Pahami Kebutuhan Ketahanan**
+
+Tentukan RTO (Recovery Time Objective), RPO (Recovery Point Objective), dan tingkat ketersediaan yang dibutuhkan setiap layanan sebelum memilih lokasi atau model cloud.
+
+</Step>
+<Step>
+
+**Pilih Wilayah dan Zona**
+
+Gunakan beberapa zona ketersediaan atau wilayah bila layanan harus tetap berjalan saat satu lokasi terganggu.
+
+</Step>
+<Step>
+
+**Kelola Biaya dan Kapasitas**
+
+Pantau pemanfaatan sumber daya, lakukan rightsizing, dan gunakan mekanisme penagihan yang terkendali agar biaya tidak membengkak.
+
+</Step>
+<Step>
+
+**Evaluasi Kepatuhan dan Risiko Konsentrasi**
+
+Pastikan lokasi data, kontrak, dan ketergantungan penyedia sesuai aturan serta tidak menumpuk pada satu titik risiko.
+
+</Step>
+</Steps>
+
+## Poin Kunci
+
+- IaaS, PaaS, dan SaaS membagi tanggung jawab pengelolaan secara berbeda.
+- Model penerapan cloud mencakup public, private, hybrid, dan community.
+- Pusat data membutuhkan daya, pendinginan, keamanan fisik, dan redundansi yang memadai.
+- Ketahanan cloud dinilai dari RTO/RPO, kepatuhan, dan risiko konsentrasi.
+- Efisiensi biaya cloud dicapai lewat pemantauan dan rightsizing, bukan sekadar tarif murah.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  "Cloud pasti lebih aman" bukan aturan umum. Keamanan cloud bergantung pada konfigurasi,
+  pengelolaan identitas, enkripsi, dan pemantauan yang dijalankan pelanggan maupun penyedia.
+</Callout>
+
+## Contoh Nyata
+
+Layanan publik memakai SaaS untuk manajemen tiket, PaaS untuk portal pemohon, dan IaaS untuk basis data sensitif yang tetap membutuhkan kontrol penuh. Tim memastikan data sensitif tidak keluar dari lokasi yang disetujui dan menguji pemulihan layanan sesuai kontrak. Pemantauan biaya menunjukkan satu mesin virtual terlalu besar kapasitasnya, lalu diubah ukurannya untuk menghemat anggaran.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu IaaS, PaaS, dan SaaS?">
+    **IaaS (Infrastructure as a Service)** menyewa infrastruktur mentah. **PaaS (Platform as a
+    Service)** menyewa platform untuk menjalankan aplikasi. **SaaS (Software as a Service)** memakai
+    aplikasi yang dikelola penyedia.
+  </Accordion>
+  <Accordion title="Apa Itu Zona Ketersediaan?">
+    **Zona ketersediaan** (availability zone) adalah lokasi pusat data terpisah di dalam satu
+    wilayah yang saling terhubung dengan latensi rendah sehingga layanan dapat disebar untuk
+    ketahanan.
+  </Accordion>
+  <Accordion title="Apa Itu Rightsizing?">
+    **Rightsizing** adalah menyesuaikan ukuran sumber daya dengan beban kerja sebenarnya agar tidak
+    kekurangan maupun kelebihan kapasitas.
+  </Accordion>
+  <Accordion title="Apa Itu Kedaulatan Data?">
+    **Kedaulatan data** adalah kendali hukum dan operasional atas data sesuai wilayah yurisdiksi
+    tempat data disimpan dan diolah.
+  </Accordion>
+  <Accordion title="Apa Itu RTO dan RPO?">
+    **RTO (Recovery Time Objective)** adalah batas waktu layanan harus pulih. **RPO (Recovery Point
+    Objective)** adalah batas kehilangan data yang masih dapat diterima.
+  </Accordion>
+</Accordions>

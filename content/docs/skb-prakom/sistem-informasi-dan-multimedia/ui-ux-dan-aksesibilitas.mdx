@@ -1,0 +1,124 @@
+---
+title: UI/UX dan Aksesibilitas
+description: User-centered design, wireframe, prototyping, usability, dan WCAG.
+---
+
+## Ringkasan
+
+UI (user interface) adalah tampilan dan kendali yang berinteraksi langsung dengan pengguna, sedangkan UX (user experience) adalah keseluruhan pengalaman pengguna saat memakai layanan, mulai dari memahami cara meminta layanan hingga berhasil menyelesaikannya. Desain yang baik membuat pengguna mencapai tujuan dengan mudah, efisien, dan nyaman.
+
+Aksesibilitas memastikan layanan juga dapat digunakan oleh penyandang disabilitas, pengguna dengan keterbatasan sementara, dan pengguna di lingkungan yang berbeda. Ini bukan tambahan setelah jadi, melainkan bagian dari kualitas layanan.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan pintu masuk sebuah kantor layanan. Pegangan pintu yang jelas, ramah pengguna kursi roda,
+  tulisan yang terbaca, dan petunjuk arah yang tidak membingungkan membuat pendatang mudah masuk. UI
+  adalah pintu dan tombolnya; UX adalah pengalaman pendatang dari menemukan lokasi sampai urusannya
+  selesai. Aksesibilitas memastikan pintu itu juga bisa dipakai semua orang.
+</Callout>
+
+## Pembahasan
+
+### UI versus UX
+
+<Tabs items={['UI', 'UX']}>
+<Tab value="UI">
+
+Fokus pada elemen yang terlihat dan disentuh: tata letak, warna, tipografi, tombol, formulir, ikon, dan umpan balik visual. UI yang baik konsisten dan jelas.
+
+</Tab>
+<Tab value="UX">
+
+Fokus pada perjalanan pengguna secara keseluruhan: apakah tujuannya jelas, langkahnya masuk akal, apakah ada hambatan, dan apakah pengguna merasa yakin setelah selesai.
+
+</Tab>
+</Tabs>
+
+### User-Centered Design
+
+Proses desain berpusat pengguna meliputi riset pengguna, pembuatan persona dan skenario, penyusunan arsitektur informasi, pembuatan wireframe dan prototipe, serta evaluasi kegunaan.
+
+<Steps>
+<Step>
+
+**Riset Pengguna**
+
+Lakukan wawancara, observasi, atau survei untuk memahami kebutuhan, konteks, dan hambatan nyata pengguna.
+
+</Step>
+<Step>
+
+**Definisikan Masalah dan Persona**
+
+Ringkas siapa pengguna utama, tugas mereka, dan masalah yang ingin dipecahkan. Hindari berasumsi semua pengguna sama.
+
+</Step>
+<Step>
+
+**Buat Wireframe dan Prototipe**
+
+Mulai dari sketsa struktur sederhana, lalu tingkatkan menjadi prototipe interaktif untuk menguji alur.
+
+</Step>
+<Step>
+
+**Evaluasi dengan Pengguna**
+
+Uji tugas-tugas nyata, amati di mana pengguna ragu atau salah, lalu perbaiki desain.
+
+</Step>
+<Step>
+
+**Bangun Design System**
+
+Dokumentasikan komponen, warna, tipografi, dan pedoman agar konsisten saat aplikasi bertambah.
+
+</Step>
+</Steps>
+
+### Prinsip Kegunaan
+
+Prinsip kegunaan yang umum meliputi konsistensi, umpan balik yang jelas, pencegahan kesalahan, pengenalan lebih baik daripada mengingat, fleksibilitas, dan kesederhanaan tampilan. Setiap aksi pengguna sebaiknya memberi respons yang dapat dipahami, misalnya pesan kesalahan diletakkan di dekat kolom yang salah dan menjelaskan cara memperbaikinya.
+
+### Aksesibilitas dan WCAG
+
+Web Content Accessibility Guidelines (WCAG) menekankan empat prinsip: **perceivable** (dapat dipersepsi), **operable** (dapat dioperasikan), **understandable** (dapat dipahami), dan **robust** (andal di berbagai teknologi bantu). Penerapannya mencakup kontras warna yang cukup, teks alternatif gambar, navigasi keyboard, fokus yang terlihat, label formulir, serta struktur heading yang benar.
+
+## Poin Kunci
+
+- UX mencakup keseluruhan pengalaman; UI adalah bagian tampilan dan interaksinya.
+- User-centered design melibatkan riset, prototipe, dan evaluasi dengan pengguna.
+- Prinsip kegunaan mencakup konsistensi, umpan balik, dan pencegahan kesalahan.
+- WCAG menekankan perceivable, operable, understandable, dan robust.
+- Design system menjaga konsistensi saat aplikasi dan tim bertambah.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  Tampilan yang cantik belum tentu mudah dipakai. Jika pengguna harus menebak-nebak atau mengulang
+  formulir, desain belum menyelesaikan masalah kegunaan meskipun warnanya menarik.
+</Callout>
+
+## Contoh Nyata
+
+Sebuah formulir pendaftaran menampilkan pesan kesalahan tepat di bawah kolom yang salah, mempertahankan data yang sudah diisi, dan dapat diselesaikan dengan keyboard saja. Setelah pengujian kegunaan, tim mengubah urutan kolom agar mengikuti alur data yang dimiliki pengguna dan menambah teks bantuan pada istilah yang membingungkan.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu UI dan UX?">
+    **UI (User Interface)** adalah tampilan dan kontrol yang berinteraksi dengan pengguna. **UX
+    (User Experience)** adalah keseluruhan pengalaman pengguna saat memakai layanan.
+  </Accordion>
+  <Accordion title="Apa Itu Wireframe dan Prototipe?">
+    **Wireframe** adalah gambar struktur halaman yang sederhana. **Prototipe** adalah versi yang
+    lebih interaktif untuk menguji alur sebelum dikembangkan penuh.
+  </Accordion>
+  <Accordion title="Apa Itu WCAG?">
+    **WCAG (Web Content Accessibility Guidelines)** adalah pedoman internasional untuk membuat
+    konten web lebih aksesibel, dengan prinsip perceivable, operable, understandable, dan robust.
+  </Accordion>
+  <Accordion title="Apa Itu Design System?">
+    **Design system** adalah kumpulan komponen, token desain, dan pedoman penggunaan yang menjaga
+    konsistensi antarmuka dan mempercepat pengembangan.
+  </Accordion>
+</Accordions>

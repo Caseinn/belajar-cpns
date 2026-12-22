@@ -1,0 +1,137 @@
+---
+title: Konsep dan Kerangka Manajemen Risiko
+description: Definisi risiko, kerangka ISO 31000, selera risiko, dan siklus manajemen risiko.
+---
+
+## Ringkasan
+
+Risiko adalah pengaruh ketidakpastian terhadap pencapaian sasaran. Dalam teknologi informasi (TI), risiko mencakup kemungkinan layanan terganggu, data bocor, proyek gagal, ketergantungan pada pemasok, hingga perubahan aturan. Manajemen risiko membantu organisasi mengenali ketidakpastian itu dan memilih tindakan dengan sadar.
+
+Manajemen risiko bukan berarti menghilangkan semua risiko. Tujuannya memahami risiko mana yang penting, mengelolanya sampai batas yang dapat diterima, dan mengetahui risiko apa yang sengaja masih ditanggung.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan mempersiapkan perjalanan di musim hujan. Anda memperkirakan kemungkinan hujan, dampaknya
+  pada jadwal, lalu memutuskan membawa payung, mengubah rute, atau menerima risiko kehujanan karena
+  perjalanannya singkat. Itulah manajemen risiko: mencocokkan tindakan dengan tingkat ketidakpastian
+  dan dampaknya.
+</Callout>
+
+## Pembahasan
+
+### Unsur Risiko
+
+Risiko terbentuk ketika ancaman memanfaatkan kerentanan pada aset dan menimbulkan dampak. Mengenali unsur-unsurnya membantu membedakan sumber masalah dan memilih tindakan yang tepat.
+
+<Tabs items={['Aset', 'Ancaman', 'Kerentanan', 'Dampak']}>
+<Tab value="Aset">
+
+Sesuatu yang bernilai bagi organisasi: data, aplikasi, server, jaringan, fasilitas, layanan, dan pengetahuan pegawai.
+
+</Tab>
+<Tab value="Ancaman">
+
+Kejadian atau pihak yang berpotensi merugikan, misalnya serangan siber, bencana alam, kegagalan perangkat, atau kesalahan manusia.
+
+</Tab>
+<Tab value="Kerentanan">
+
+Kelemahan yang memungkinkan ancaman berdampak, misalnya perangkat lunak tidak diperbarui, kata sandi lemah, atau tidak ada backup.
+
+</Tab>
+<Tab value="Dampak">
+
+Kerugian atau akibat yang ditimbulkan, seperti gangguan layanan, kerugian finansial, rusaknya reputasi, atau sanksi hukum.
+
+</Tab>
+</Tabs>
+
+Risiko sering dirumuskan dari kombinasi **kemungkinan** terjadinya peristiwa dan **dampak** yang ditimbulkan. Tingkat risiko naik ketika salah satunya meningkat.
+
+### Kerangka ISO 31000
+
+ISO 31000 adalah standar internasional panduan manajemen risiko. Prinsipnya mencakup penciptaan nilai, keterlibatan pemangku kepentingan, pendekatan menyeluruh, sifat dinamis, berbasis informasi terbaik, pertimbangan perilaku manusia, dan perbaikan berkelanjutan. Kerangka ini menekankan bahwa manajemen risiko terintegrasi dalam tata kelola dan pengambilan keputusan, bukan kegiatan tambahan di pinggiran.
+
+### Siklus Manajemen Risiko
+
+<Steps>
+<Step>
+
+**Menetapkan Konteks**
+
+Pahami sasaran, ruang lingkup, pemangku kepentingan, dan batasan yang berlaku.
+
+</Step>
+<Step>
+
+**Identifikasi Risiko**
+
+Temukan peristiwa yang dapat menghalangi atau mengganggu pencapaian sasaran.
+
+</Step>
+<Step>
+
+**Analisis dan Penilaian**
+
+Ukur kemungkinan dan dampak, lalu bandingkan dengan kriteria risiko organisasi.
+
+</Step>
+<Step>
+
+**Perlakuan Risiko**
+
+Pilih tindakan untuk menghindari, mengurangi, memindahtangankan, atau menerima risiko.
+
+</Step>
+<Step>
+
+**Pemantauan dan Pelaporan**
+
+Pantau perubahan risiko, laporkan kepada pihak berwenang, dan tinjau ulang secara berkala.
+
+</Step>
+</Steps>
+
+### Selera dan Toleransi Risiko
+
+**Selera risiko** (risk appetite) adalah jumlah dan jenis risiko yang bersedia diterima organisasi dalam mengejar sasaran. **Toleransi risiko** adalah batas variasi yang masih dapat diterima pada target tertentu. Contohnya, layanan kritikal tidak boleh memiliki risiko gangguan di atas tingkat tertentu. Keduanya menjadi acuan saat memilih perlakuan risiko.
+
+## Poin Kunci
+
+- Risiko adalah pengaruh ketidakpastian terhadap sasaran.
+- Risiko melibatkan aset, ancaman, kerentanan, kemungkinan, dan dampak.
+- ISO 31000 menekankan integrasi risiko ke tata kelola dan pengambilan keputusan.
+- Selera risiko menjadi batas dalam memilih perlakuan risiko.
+- Manajemen risiko adalah siklus yang terus diperbarui, bukan dokumen sekali jadi.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  Selera risiko bukan "berani mengambil risiko" tanpa perhitungan. Selera risiko adalah keputusan
+  sadar tentang risiko seberapa besar yang masih dapat diterima untuk mengejar manfaat tertentu,
+  disertai pengawasan.
+</Callout>
+
+## Contoh Nyata
+
+Sebuah instansi memutuskan bahwa layanan penggajian harus selalu tersedia pada hari pembayaran. Komite risiko menetapkan layanan ini sebagai layanan kritikal dan menolak usulan penundaan pemeliharaan tanpa rencana cadangan. Keputusan itu diambil berdasarkan selera risiko yang sudah disepakati.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu ISO 31000?">
+    **ISO 31000** adalah standar internasional yang memberikan prinsip, kerangka kerja, dan proses
+    manajemen risiko untuk organisasi segala ukuran.
+  </Accordion>
+  <Accordion title="Apa Bedanya Risiko Inherent dan Residual?">
+    **Risiko inherent** adalah tingkat risiko sebelum pengendalian diterapkan. **Risiko residual**
+    adalah tingkat risiko yang tersisa setelah pengendalian berjalan.
+  </Accordion>
+  <Accordion title="Apa Itu Risk Register?">
+    **Risk register** atau daftar risiko adalah dokumen hidup yang mencatat setiap risiko, penyebab,
+    dampak, skor, perlakuan, pemilik, dan tanggal tinjauan.
+  </Accordion>
+</Accordions>
+
+## Referensi
+
+- ISO 31000, Risk management — Guidelines.

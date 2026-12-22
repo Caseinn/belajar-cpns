@@ -1,0 +1,113 @@
+---
+title: Identifikasi dan Penilaian Risiko TI
+description: Aset, ancaman, kerentanan, dampak, matriks risiko, dan daftar risiko.
+---
+
+## Ringkasan
+
+Identifikasi dan penilaian risiko adalah langkah menemukan peristiwa risiko yang relevan lalu mengukur seberapa serius peristiwa itu. Hasilnya berupa daftar risiko yang memuat penyebab, dampak, kemungkinan, skor, pemilik, dan rencana tindak lanjut.
+
+Identifikasi yang baik memastikan risiko penting tidak terlewat. Penilaian yang baik memastikan prioritas diberikan pada risiko yang paling mengancam sasaran, bukan sekadar pada risiko yang paling mudah ditangani.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan memeriksa sebuah rumah sebelum musim hujan. Anda mendaftar bagian rumah yang berharga
+  (atap, listrik, saluran air), ancaman yang wajar terjadi (hujan deras, petir), kelemahan yang ada
+  (genteng retak, saluran tersumbat), lalu menilai mana yang paling mendesak diperbaiki. Daftar
+  risiko TI bekerja seperti catatan pemeriksaan rumah itu.
+</Callout>
+
+## Pembahasan
+
+### Inventarisasi Aset dan Konteks
+
+Aset teknologi informasi (TI) mencakup perangkat keras, perangkat lunak, jaringan, data, layanan, fasilitas, dan pengetahuan pegawai. Untuk setiap aset dicatat nilai atau tingkat kekritikalannya bagi layanan bisnis. Konteks seperti regulasi, lokasi, dan ketergantungan pemasok juga dicatat karena memengaruhi risiko.
+
+### Ancaman dan Kerentanan
+
+**Ancaman** adalah kejadian atau pelaku yang berpotensi merugikan. **Kerentanan** adalah kelemahan yang memungkinkan ancaman berdampak. Penggunaan skenario, wawancara, daftar periksa, dan tinjauan hasil audit membantu menemukan risiko yang terlewat. Misalnya, satu server basis data tanpa replikasi adalah kerentanan; kegagalan disk adalah ancaman; berhentinya layanan perizinan adalah dampak.
+
+### Penilaian Kualitatif dan Kuantitatif
+
+<Tabs items={['Kualitatif', 'Kuantitatif']}>
+<Tab value="Kualitatif">
+
+Memakai skala kategori seperti rendah, sedang, dan tinggi berdasarkan kemungkinan dan dampak. Cepat, mudah dipahami, dan cocok untuk banyak risiko yang datanya belum lengkap.
+
+</Tab>
+<Tab value="Kuantitatif">
+
+Memperkirakan nilai kerugian dan frekuensi kejadian dalam angka. Lebih presisi untuk investasi besar, tetapi membutuhkan data historis dan asumsi yang harus diuji.
+
+</Tab>
+</Tabs>
+
+Matriks risiko memetakan kemungkinan terhadap dampak untuk menentukan prioritas. Faktor yang perlu dipertimbangkan antara lain kecepatan dampak, cakupan layanan terdampak, kemampuan deteksi, dan ketersediaan kontrol yang sudah ada.
+
+### Langkah Penilaian
+
+<Steps>
+<Step>
+
+**Daftar Aset dan Layanan Kritikal**
+
+Tentukan apa yang dilindungi dan seberapa penting bagi bisnis.
+
+</Step>
+<Step>
+
+**Susun Skenario Risiko**
+
+Gabungkan ancaman, kerentanan, dan aset menjadi peristiwa yang masuk akal, lalu jelaskan dampaknya.
+
+</Step>
+<Step>
+
+**Nilai Kemungkinan dan Dampak**
+
+Gunakan skala kualitatif atau kuantitatif yang konsisten, lalu hitung skor risikonya.
+
+</Step>
+<Step>
+
+**Isi Risk Register**
+
+Catat risiko beserta penyebab, dampak, skor inherent, perlakuan, pemilik, dan tanggal tinjauan.
+
+</Step>
+</Steps>
+
+## Poin Kunci
+
+- Risiko dikenali dari interaksi ancaman, kerentanan, dan aset.
+- Penilaian mempertimbangkan kemungkinan dan dampak terhadap sasaran.
+- Matriks risiko membantu menetapkan prioritas.
+- Risk register perlu pemilik dan ditinjau berkala.
+- Penilaian kualitatif dan kuantitatif dapat dipakai bersama sesuai kebutuhan.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  Kerentanan bukan ancaman. Pintu yang tidak terkunci adalah kerentanan; pencuri yang mencoba masuk
+  adalah ancaman. Membedakan keduanya membantu memilih pengendalian yang tepat.
+</Callout>
+
+## Contoh Nyata
+
+Layanan perizinan bergantung pada satu server basis data tanpa replikasi. Ancamannya kegagalan disk; kerentanannya adalah tidak ada replikasi dan backup belum diuji. Dampaknya tinggi karena seluruh permohonan berhenti. Risiko masuk kategori tinggi dan diprioritaskan untuk ditangani lebih dulu.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu Risk Register?">
+    **Risk register** adalah daftar risiko yang memuat deskripsi, penyebab, dampak, skor, pemilik,
+    perlakuan, dan jadwal tinjauan.
+  </Accordion>
+  <Accordion title="Apa Bedanya Skor Inherent dan Residual?">
+    **Skor inherent** adalah penilaian sebelum kontrol diterapkan, sedangkan **skor residual**
+    adalah penilaian sesudah kontrol berjalan.
+  </Accordion>
+  <Accordion title="Apa Itu Matriks Risiko?">
+    **Matriks risiko** adalah tabel yang memetakan kemungkinan terjadinya risiko terhadap besarnya
+    dampak, sehingga tingkat dan prioritasnya mudah dibaca.
+  </Accordion>
+</Accordions>

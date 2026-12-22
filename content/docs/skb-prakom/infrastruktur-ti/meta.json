@@ -1,0 +1,11 @@
+{
+  "title": "Infrastruktur TI",
+  "pages": [
+    "konsep-dan-komponen-infrastruktur-ti",
+    "jaringan-komputer-dan-protokol",
+    "server-storage-dan-virtualisasi",
+    "komputasi-awan-dan-pusat-data",
+    "keamanan-infrastruktur-dan-jaringan",
+    "operasi-pemantauan-dan-otomasi-infrastruktur"
+  ]
+}

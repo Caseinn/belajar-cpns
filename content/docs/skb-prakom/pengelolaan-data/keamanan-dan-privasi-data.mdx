@@ -1,0 +1,137 @@
+---
+title: Keamanan dan Privasi Data
+description: Klasifikasi data, kontrol akses, enkripsi, penyamaran, dan pelindungan data pribadi.
+---
+
+## Ringkasan
+
+Keamanan data melindungi data dari akses, perubahan, atau pengungkapan yang tidak sah. Privasi data mengatur cara organisasi mengumpulkan, memakai, menyimpan, dan membagikan data pribadi agar hak serta martabat individu tetap terlindungi.
+
+Keduanya saling terkait tetapi tidak sama. Data keuangan instansi bisa sangat penting untuk diamankan meski bukan data pribadi, sedangkan data pribadi selalu menuntut perhatian privasi di samping keamanan teknisnya.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan rekam medis di rumah sakit. Dokter dan perawat membutuhkan isinya untuk merawat pasien
+  (kegunaan), tetapi catatan itu tidak boleh dibaca sembarang orang, tidak boleh diubah tanpa jejak,
+  dan tidak boleh disebar ke pihak lain tanpa dasar yang sah. Keamanan menjaga "lemari terkunci dan
+  jejak akses"; privasi mengatur "siapa berhak tahu dan untuk apa".
+</Callout>
+
+## Pembahasan
+
+### Klasifikasi Data
+
+Klasifikasi data mengelompokkan data berdasarkan sensitivitas dan dampak bila bocor atau salah dipakai. Contoh tingkatnya: publik, internal, terbatas, dan rahasia. Klasifikasi menentukan kontrol yang dibutuhkan, seperti siapa yang boleh mengakses, bagaimana data disimpan, dan berapa lama disimpan.
+
+<Tabs items={['Kontrol Akses', 'Enkripsi', 'Penyamaran', 'Pencatatan Audit']}>
+<Tab value="Kontrol Akses">
+
+Hak akses diberikan berdasarkan peran atau kebutuhan, dengan prinsip hak minimum dan pemisahan tugas agar satu orang tidak memegang semua kunci.
+
+</Tab>
+<Tab value="Enkripsi">
+
+Data diacak menggunakan kunci rahasia sehingga tidak terbaca jika jatuh ke tangan yang salah, baik saat disimpan maupun saat dikirim.
+
+</Tab>
+<Tab value="Penyamaran">
+
+Sebagian data ditutupi atau diganti agar tetap berguna untuk pengujian atau analitik tanpa membuka identitas asli.
+
+</Tab>
+<Tab value="Pencatatan Audit">
+
+Sistem mencatat siapa mengakses, mengubah, atau mengekspor data penting sehingga penyalahgunaan dapat ditelusuri.
+
+</Tab>
+</Tabs>
+
+### Perlindungan Data Pribadi
+
+Data pribadi mencakup identitas, kontak, kesehatan, keuangan, dan data biometrik. Prinsip yang umum berlaku adalah pengumpulan terbatas sesuai tujuan, persetujuan bila disyaratkan, pemberitahuan tujuan, keamanan yang memadai, serta batas waktu penyimpanan. Di Indonesia, ketentuan ini diatur dalam Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP).
+
+### Praktik Pengamanan Data
+
+<Steps>
+<Step>
+
+**Kenali dan Klasifikasikan**
+
+Daftar data yang dimiliki, pemiliknya, tingkat sensitivitasnya, dan dasar penggunaannya.
+
+</Step>
+<Step>
+
+**Batasi Akses**
+
+Terapkan autentikasi kuat, hak akses minimum, dan peninjauan izin secara berkala.
+
+</Step>
+<Step>
+
+**Lindungi Saat Disimpan dan Dikirim**
+
+Gunakan enkripsi, penyimpanan yang terkendali, serta jalur pengiriman yang aman.
+
+</Step>
+<Step>
+
+**Kurangi Identitas untuk Analitik**
+
+Gunakan penyamaran, pseudonimisasi, atau agregasi sebelum data dipakai untuk pengujian atau analitik.
+
+</Step>
+<Step>
+
+**Pantau dan Tanggapi Insiden**
+
+Catat akses penting, pantau penyimpangan, dan siapkan prosedur penanganan kebocoran data.
+
+</Step>
+</Steps>
+
+## Poin Kunci
+
+- Klasifikasi data menentukan tingkat kontrol keamanan yang diperlukan.
+- Prinsip hak minimum mengurangi risiko akses berlebihan.
+- Enkripsi, penyamaran, dan pencatatan audit melindungi data dalam berbagai kondisi.
+- Privasi data pribadi mengatur tujuan pengumpulan, persetujuan, dan masa penyimpanan.
+- UU PDP menjadi dasar hukum pelindungan data pribadi di Indonesia.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  Menghapus nama saja belum tentu membuat data anonim. Kombinasi tanggal lahir, kode pos, dan jenis
+  kelamin bisa cukup untuk mengidentifikasi seseorang. Uji dulu risiko identifikasi sebelum data
+  dianggap aman dibagikan.
+</Callout>
+
+## Contoh Nyata
+
+Unit analitik menerima data kunjungan layanan untuk membuat dasbor. Nama dan nomor induk dihapus, nomor telepon disamarkan, dan tanggal lahir diubah menjadi kelompok usia. Data agregat itulah yang dipakai membuat laporan tanpa membuka identitas individu.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu UU PDP?">
+    **UU PDP** adalah Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi. Aturan ini
+    mengatur hak subjek data, kewajiban pengendali dan prosesor data, serta penanganan pelanggaran
+    data pribadi.
+  </Accordion>
+  <Accordion title="Apa Itu Enkripsi dan Kunci?">
+    **Enkripsi** mengubah data menjadi bentuk yang tidak terbaca tanpa kunci tertentu. Tanpa kunci
+    yang tepat, isi data tidak dapat dipulihkan.
+  </Accordion>
+  <Accordion title="Apa Bedanya Pseudonimisasi dan Anonimisasi?">
+    **Pseudonimisasi** mengganti identitas dengan kode sehingga masih bisa dilacak dengan kunci
+    tambahan. **Anonimisasi** menghilangkan identitas sedemikian rupa sehingga individu tidak lagi
+    dapat dikenali.
+  </Accordion>
+  <Accordion title="Apa Itu Hak Minimum?">
+    **Hak minimum** (least privilege) berarti setiap orang hanya diberi akses sebatas yang
+    diperlukan untuk tugasnya, tidak lebih.
+  </Accordion>
+</Accordions>
+
+## Referensi
+
+- Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi.

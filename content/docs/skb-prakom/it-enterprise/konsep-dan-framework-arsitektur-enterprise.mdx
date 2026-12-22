@@ -1,0 +1,139 @@
+---
+title: Konsep dan Framework Arsitektur Enterprise
+description: Definisi arsitektur enterprise, domain arsitektur, TOGAF ADM, Zachman, dan kaitannya dengan SPBE.
+---
+
+## Ringkasan
+
+Arsitektur enterprise atau enterprise architecture (EA) adalah gambaran besar tentang cara sebuah organisasi menjalankan bisnisnya, mengelola data, memakai aplikasi, dan menopang semuanya dengan teknologi informasi (TI). Ibarat peta kota, EA menunjukkan jalan, bangunan penting, dan aturan tata ruang agar semua bagian bergerak ke arah yang sama.
+
+Tanpa peta seperti ini, setiap unit bisa membeli aplikasi sendiri, menyimpan data dengan istilah berbeda, dan membangun sistem yang sulit dihubungkan. EA membantu organisasi menstandarkan solusi, mengurangi pekerjaan ganda, dan menyiapkan perubahan secara bertahap.
+
+<Callout type="info" title="Analogi Sederhana">
+  Bayangkan sebuah kota yang sedang berkembang. Pemerintah kota perlu tahu di mana jalan, sekolah,
+  rumah sakit, dan jaringan air akan dibangun agar tidak saling bertabrakan. Arsitektur enterprise
+  adalah "peta kota" untuk organisasi: ia menunjukkan hubungan antara bisnis, data, aplikasi, dan
+  teknologi sebelum anggaran dipakai.
+</Callout>
+
+## Pembahasan
+
+### Empat Domain Arsitektur
+
+Arsitektur enterprise biasanya dibagi menjadi empat lapisan yang saling terhubung. Setiap lapisan menjawab pertanyaan berbeda.
+
+| Domain               | Pertanyaan Pokok                                | Contoh Isi                                                |
+| -------------------- | ----------------------------------------------- | --------------------------------------------------------- |
+| Arsitektur bisnis    | Apa yang organisasi lakukan dan mengapa?        | Strategi, kapabilitas, proses bisnis, struktur organisasi |
+| Arsitektur data      | Data apa yang dimiliki dan bagaimana maknanya?  | Entitas data, model data, pemilik data, aliran data       |
+| Arsitektur aplikasi  | Aplikasi apa yang dipakai dan saling terhubung? | Daftar aplikasi, fungsi, antarmuka, ketergantungan        |
+| Arsitektur teknologi | Perangkat apa yang menjalankan semuanya?        | Server, jaringan, penyimpanan, platform, standar teknis   |
+
+Keempatnya tidak berdiri sendiri. Perubahan proses bisnis biasanya menuntut perubahan data dan aplikasi, lalu memengaruhi kebutuhan infrastruktur.
+
+### TOGAF ADM
+
+TOGAF singkatan dari The Open Group Architecture Framework, yaitu kerangka kerja populer untuk menyusun arsitektur enterprise. Metode intinya disebut Architecture Development Method (ADM), sebuah siklus tahapan yang diulang saat organisasi berubah.
+
+<Steps>
+<Step>
+
+**Preliminary dan Arsitektur Vision**
+
+Siapkan prinsip arsitektur, tata kelola, dan ruang lingkup. Fase A merumuskan visi arsitektur serta pemangku kepentingan yang terlibat.
+
+</Step>
+<Step>
+
+**Arsitektur Bisnis, Data, dan Aplikasi**
+
+Fase B sampai D menggambarkan kondisi bisnis target, sistem informasi (data dan aplikasi), serta teknologi yang dibutuhkan.
+
+</Step>
+<Step>
+
+**Peluang, Solusi, dan Rencana Migrasi**
+
+Fase E dan F memilih solusi, menyusun roadmap, dan merencanakan perpindahan dari kondisi saat ini menuju kondisi target.
+
+</Step>
+<Step>
+
+**Tata Kelola Implementasi dan Perubahan**
+
+Fase G dan H mengawasi pelaksanaan agar sesuai arsitektur, lalu mengelola perubahan arsitektur pada siklus berikutnya.
+
+</Step>
+</Steps>
+
+Kebutuhan pemangku kepentingan tidak berhenti di satu fase. TOGAF mengelolanya melalui Requirements Management yang berjalan di sepanjang siklus.
+
+### Zachman Framework
+
+Zachman Framework adalah taksonomi untuk mengklasifikasikan artefak arsitektur. Ia menyusun pertanyaan pokok (apa, bagaimana, di mana, siapa, kapan, mengapa) dan sudut pandang pemangku kepentingan, mulai dari perencana, pemilik, perancang, pembangun, integrator, sampai pengguna.
+
+<Tabs items={['TOGAF', 'Zachman']}>
+<Tab value="TOGAF">
+
+TOGAF menekankan **proses** pengembangan arsitektur. Ia memberi urutan metode (ADM), prinsip, dan tata kelola agar arsitektur dapat dibangun selangkah demi selangkah.
+
+</Tab>
+<Tab value="Zachman">
+
+Zachman menekankan **kelengkapan deskripsi**. Ia membantu tim memeriksa apakah setiap sudut pandang dan pertanyaan pokok sudah terdokumentasi.
+
+</Tab>
+</Tabs>
+
+Keduanya sering dipakai bersama: Zachman membantu memetakan artefak yang harus ada, sedangkan TOGAF membantu mengatur kapan dan bagaimana artefak itu dibuat.
+
+### Kaitan dengan SPBE
+
+Di lingkungan pemerintah, arsitektur enterprise menjadi bagian dari Sistem Pemerintahan Berbasis Elektronik (SPBE). Arsitektur SPBE menghubungkan arsitektur bisnis, data dan informasi, aplikasi, infrastruktur, serta keamanan dalam satu kerangka nasional. Dengan mengikuti ketentuan SPBE, instansi memastikan sistem yang dibangun selaras dengan layanan publik dan tidak berdiri sendiri.
+
+## Poin Kunci
+
+- Arsitektur enterprise mencakup domain bisnis, data, aplikasi, dan teknologi yang saling memengaruhi.
+- TOGAF menyediakan metode pengembangan melalui siklus ADM, sedangkan Zachman menyediakan taksonomi artefak.
+- Artefak penting meliputi prinsip, standar, arsitektur referensi, analisis kesenjangan, dan roadmap.
+- Di instansi pemerintah, arsitektur enterprise selaras dengan arsitektur SPBE.
+- Arsitektur tanpa roadmap berisiko menjadi dokumen yang tidak pernah dipakai.
+
+## Kesalahan Umum
+
+<Callout type="warn" title="Sering Tertukar">
+  Arsitektur enterprise bukan sekadar daftar aplikasi atau diagram jaringan. Fokusnya adalah
+  hubungan antara tujuan bisnis dan seluruh komponen TI. Jangan pula mengira TOGAF dan Zachman
+  saling menggantikan: keduanya melengkapi.
+</Callout>
+
+## Contoh Nyata
+
+Sebuah instansi memiliki tiga aplikasi kepegawaian yang fungsinya tumpang tindih. Tim EA memetakan kapabilitas bisnis, memeriksa arsitektur aplikasi dan data, lalu menyusun target berupa satu aplikasi inti dengan layanan API (Application Programming Interface) bersama. Roadmap migrasi dipecah per semester agar layanan tidak terganggu.
+
+## Singkatan Penting
+
+<Accordions>
+  <Accordion title="Apa Itu EA, TOGAF, dan ADM?">
+    **EA (Enterprise Architecture)** adalah arsitektur enterprise. **TOGAF (The Open Group
+    Architecture Framework)** adalah kerangka kerja untuk menyusunnya. **ADM (Architecture
+    Development Method)** adalah metode bersiklus di dalam TOGAF.
+  </Accordion>
+  <Accordion title="Apa Itu SPBE?">
+    **SPBE** adalah Sistem Pemerintahan Berbasis Elektronik, yaitu penyelenggaraan pemerintahan
+    dengan dukungan teknologi informasi dan komunikasi. Arsitektur SPBE menjadi acuan penyusunan
+    sistem di instansi pemerintah.
+  </Accordion>
+  <Accordion title="Apa Bedanya Prinsip dan Standar Arsitektur?">
+    **Prinsip** adalah aturan dasar yang menjadi pedoman pengambilan keputusan, misalnya "data harus
+    memiliki pemilik tunggal". **Standar** adalah ketentuan teknis yang lebih spesifik, misalnya
+    format pertukaran data yang wajib dipakai.
+  </Accordion>
+</Accordions>
+
+## Referensi
+
+- The Open Group, TOGAF Standard.
+- Zachman International, The Zachman Framework.
+- Peraturan Presiden Nomor 95 Tahun 2018 tentang Sistem Pemerintahan Berbasis Elektronik.
+- Peraturan Presiden Nomor 132 Tahun 2022 tentang Arsitektur Sistem Pemerintahan Berbasis Elektronik Nasional.
