@@ -3,7 +3,8 @@ import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import Layout from '@/layouts/Layout.astro';
 import { Docs } from '@/components/docs';
 import { source } from '@/lib/source';
-import { getPageImageUrl } from '@/lib/shared';
+import { appName, getPageImageUrl, toAbsoluteUrl } from '@/lib/shared';
+import { buildArticleSchema, buildBreadcrumbSchema } from '@/lib/structured-data';
 
 export const prerender = true;
 
@@ -19,6 +20,19 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { page } = Astro.props;
 const { body: Content, toc } = await page.data.load();
 const pageTree = await source.serializePageTree(source.getPageTree());
+const pageUrl = toAbsoluteUrl(page.url, Astro.site);
+const schema = [
+  buildArticleSchema({
+    title: page.data.title,
+    description: page.data.description,
+    url: pageUrl,
+    image: toAbsoluteUrl(getPageImageUrl(page).url, Astro.site),
+  }),
+  buildBreadcrumbSchema([
+    { name: appName, url: toAbsoluteUrl('/', Astro.site) },
+    { name: page.data.title, url: pageUrl },
+  ]),
+];
 ---
 
 <Layout
@@ -26,6 +40,7 @@ const pageTree = await source.serializePageTree(source.getPageTree());
   description={page.data.description}
   image={getPageImageUrl(page).url}
   type="article"
+  schema={schema}
 >
   <Docs
     client:load

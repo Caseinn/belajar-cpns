@@ -7,6 +7,9 @@ const siteUrl = process.env.SITE_URL || (vercelHost ? `https://${vercelHost}` : 
 
 export default defineConfig({
   site: siteUrl,
+  build: {
+    inlineStylesheets: 'always',
+  },
   integrations: [
     fumadocs({
       components: './src/components/mdx.tsx',

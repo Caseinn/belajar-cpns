@@ -5,7 +5,7 @@ export const appName = 'Belajar CPNS';
 
 /** Default meta description used when a page does not provide one. */
 export const siteDescription =
-  'Materi bacaan SKD dan SKB Prakom yang tersusun untuk membantu persiapan seleksi CPNS.';
+  'Belajar CPNS dengan materi bacaan SKD dan SKB Prakom yang tersusun untuk membantu persiapan seleksi CPNS.';
 
 /** Default Open Graph image path. */
 export const defaultOgImage = '/og/home.webp';
